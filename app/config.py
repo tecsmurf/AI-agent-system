@@ -1,0 +1,88 @@
+"""
+Centralized configuration for the AI Agent System.
+All constants and tunable parameters live here.
+"""
+
+import os
+
+# ─── Paths ──────────────────────────────────────────────────────────
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+MEMORY_DIR = os.path.join(DATA_DIR, "memory")
+LOG_DIR = os.path.join(DATA_DIR, "logs")
+PROMPTS_DIR = os.path.join(BASE_DIR, "prompts")
+PLUGINS_DIR = os.path.join(BASE_DIR, "app", "plugins")
+BENCHMARKS_DIR = os.path.join(DATA_DIR, "benchmarks")
+DOCS_DIR = os.path.join(BASE_DIR, "docs")
+LEGACY_MEMORY_PATH = os.path.join(BASE_DIR, "app", "memory.json")
+
+# Ensure directories exist
+for _dir in [MEMORY_DIR, LOG_DIR, BENCHMARKS_DIR, DOCS_DIR]:
+    os.makedirs(_dir, exist_ok=True)
+
+# ─── LLM Settings ──────────────────────────────────────────────────
+LLM_MODEL = "qwen3.6"
+LLM_PROVIDER = "ollama"            # ollama, openai, groq, anthropic, huggingface
+LLM_TEMPERATURE = 0.3
+LLM_STREAM = True
+LLM_MAX_TOKENS = 2048
+
+# ─── Agent Settings ────────────────────────────────────────────────
+MAX_REASONING_STEPS = 5
+MAX_RETRY_ATTEMPTS = 2
+CONFIDENCE_THRESHOLD = 0.7
+LOW_CONFIDENCE_THRESHOLD = 0.3
+DEFAULT_PERSONA = "default"         # default, research, coder, analyst, concise
+DEFAULT_REASONING_POLICY = "balanced"  # balanced, thorough, fast, cautious
+
+# ─── Session Settings ──────────────────────────────────────────────
+SESSION_CONTEXT_WINDOW = 10  # number of past interactions to include
+
+# ─── Validation Settings ───────────────────────────────────────────
+MIN_RESULT_LENGTH = 50
+RELEVANCE_THRESHOLD = 0.5
+
+# ─── Async Execution ───────────────────────────────────────────────
+ASYNC_MAX_WORKERS = 4
+
+# ─── Retry Policy Defaults ─────────────────────────────────────────
+DEFAULT_MAX_RETRIES = 2
+DEFAULT_RETRY_DELAY = 0.5
+RETRY_EXPONENTIAL_BACKOFF = True
+
+# ─── Phase 3: Persistent Memory ───────────────────────────────
+VECTOR_STORE_BACKEND = "auto"       # auto, json, chromadb
+EMBEDDING_PROVIDER = "auto"         # auto, ollama, openai, tfidf
+SEMANTIC_WEIGHT = 0.6               # retrieval ranking weights
+IMPORTANCE_WEIGHT = 0.2
+RECENCY_WEIGHT = 0.2
+MEMORY_DECAY_RATE = 0.05            # importance loss per day
+MEMORY_AUTO_INDEX = True            # auto-index interactions into vector store
+
+# ─── Query Preprocessing ───────────────────────────────────────────
+ABBREVIATION_MAP = {
+    "rag": "retrieval augmented generation",
+    "llm": "large language model",
+    "ml": "machine learning",
+    "dl": "deep learning",
+    "nlp": "natural language processing",
+    "cv": "computer vision",
+    "ai": "artificial intelligence",
+    "nn": "neural network",
+    "cnn": "convolutional neural network",
+    "rnn": "recurrent neural network",
+    "gpt": "generative pretrained transformer",
+    "bert": "bidirectional encoder representations from transformers",
+    "api": "application programming interface",
+    "gpu": "graphics processing unit",
+    "tpu": "tensor processing unit",
+    "rl": "reinforcement learning",
+    "gan": "generative adversarial network",
+    "vae": "variational autoencoder",
+}
+
+# ─── Logging Settings ──────────────────────────────────────────────
+LOG_FILE = os.path.join(LOG_DIR, "agent.log")
+LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s"
+LOG_LEVEL = "DEBUG"
+

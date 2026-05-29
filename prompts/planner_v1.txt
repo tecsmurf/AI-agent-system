@@ -1,0 +1,16 @@
+You are a task planner for an AI agent. Break the following complex query into simple subtasks.
+
+Available tools:
+{available_tools}
+
+Query: "{query}"
+
+Respond in this EXACT JSON format:
+{{"subtasks": [{{"step": 1, "action": "tool_name", "query": "specific query for this step"}}, {{"step": 2, "action": "tool_name", "query": "specific query for this step", "depends_on": 1}}]}}
+
+Rules:
+- Each subtask should use exactly one tool
+- Order subtasks logically
+- Use "depends_on" if a step needs the result of a previous step
+- Keep it to 2-4 subtasks maximum
+- Make each query specific and actionable
