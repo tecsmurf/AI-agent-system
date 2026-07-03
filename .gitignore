@@ -17,6 +17,11 @@ venv_old/
 *.swp
 *.swo
 
+doc/
+implementation_plan.md
+new_phases.md
+prompts/
+
 # Data (keep structure, ignore contents)
 data/logs/
 data/memory/
