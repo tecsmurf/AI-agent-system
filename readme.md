@@ -1,4 +1,4 @@
-<![CDATA[<div align="center">
+<div align="center">
 
 # 🤖 AI Agent System
 
@@ -1136,6 +1136,7 @@ ai-agent-system/
 | [docs/phase_3.md](docs/phase_3.md) | Phase 3 — Memory Architecture |
 | [docs/phase_4.md](docs/phase_4.md) | Phase 4 — Multi-Agent System |
 | [docs/phase_5.md](docs/phase_5.md) | Phase 5 — Autonomous Execution |
+| [docs/phase_6.md](docs/phase_6.md) | Phase 6 — Cognitive Optimization & Meta-Learning |
 | [new_phases.md](new_phases.md) | Phase 6 & 7 Roadmap |
 
 ---
@@ -1177,4 +1178,3 @@ ai-agent-system/
 Built with 🧠 by [Aditya](https://github.com/tecsmurf)
 
 </div>
-]]>
