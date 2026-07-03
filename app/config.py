@@ -81,6 +81,16 @@ ABBREVIATION_MAP = {
     "vae": "variational autoencoder",
 }
 
+# ─── Phase 6: Cognitive Optimization ──────────────────────────
+COGNITIVE_DIR = os.path.join(DATA_DIR, "cognitive")
+os.makedirs(COGNITIVE_DIR, exist_ok=True)
+
+MEMORY_EVOLUTION_ENABLED = True
+FAILURE_TRACKING_ENABLED = True
+STRATEGY_LEARNING_ENABLED = True
+KNOWLEDGE_GRAPH_ENABLED = True
+AUTO_OPTIMIZATION_INTERVAL = 50     # run optimization every N queries
+
 # ─── Logging Settings ──────────────────────────────────────────────
 LOG_FILE = os.path.join(LOG_DIR, "agent.log")
 LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s"

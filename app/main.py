@@ -8,6 +8,7 @@ persona switching.
 
 from __future__ import annotations
 
+import logging
 import sys
 import os
 
@@ -54,6 +55,15 @@ from app.browser.agent import BrowserAgent
 from app.executive.orchestrator import ExecutiveOrchestrator
 from app.model_orchestration.orchestrator import ModelOrchestrator
 
+# Phase 6: Cognitive Optimization
+from app.cognitive.memory_evolution import MemoryEvolution
+from app.cognitive.failure_analysis import FailureAnalyzer
+from app.cognitive.strategy_optimizer import StrategyOptimizer
+from app.cognitive.knowledge_graph import KnowledgeGraph
+from app.cognitive.reflection_analytics import ReflectionAnalytics
+from app.cognitive.autonomous_reflection import AutonomousReflector
+from app.cognitive.meta_agent import MetaLearningAgent
+
 # ── Tool functions ───────────────────────────────────────────────
 from app.tools.search import wikipedia_search
 from app.tools.summarize import summarize_text
@@ -76,6 +86,7 @@ if sys.platform == "win32":
         sys.stdout.reconfigure(encoding="utf-8")
 
 console = Console(force_terminal=True)
+logger = logging.getLogger("agent.main")
 
 
 # ─── Banner ─────────────────────────────────────────────────────
@@ -153,6 +164,11 @@ def show_help():
   [{ACCENT}]metrics[/]                   Show performance metrics
   [{ACCENT}]graph[/]                     Show last execution graph
   [{ACCENT}]prompts[/]                   List prompt templates
+  [{ACCENT}]cognitive[/]                 Show cognitive health dashboard
+  [{ACCENT}]optimize[/]                  Run cognitive optimization cycle
+  [{ACCENT}]failures[/]                  Show failure analysis summary
+  [{ACCENT}]graph-k[/]                   Show knowledge graph stats
+  [{ACCENT}]strategies[/]                Show learned strategy performance
   [{ACCENT}]clear[/]                     Clear the screen
   [{ACCENT}]help[/]                      Show this help
 
@@ -163,6 +179,7 @@ def show_help():
   • Try: [italic]"goal Research AI trends and create a report"[/] for autonomous execution
   • Try: [italic]"browse https://python.org"[/] to scrape a webpage
   • Try: [italic]"recall machine learning"[/] to search past memories
+  • Try: [italic]"cognitive"[/] to see the AI's self-improvement status
 """
     console.print(Panel(h, title=f"[bold {BRAND}]Help[/]", border_style=BRAND, box=box.ROUNDED))
 
@@ -304,8 +321,7 @@ def build_agent():
     session = SessionManager()
     session.create_session()
 
-    # Agent
-    agent = Agent(registry=registry, memory=memory, session=session)
+    # Agent created below after Phase 6 cognitive subsystems are initialized
 
     # Phase 4: Multi-Agent Coordinator
     coordinator = AgentCoordinator(registry=registry, event_bus=event_bus)
@@ -325,6 +341,36 @@ def build_agent():
     except Exception as e:
         console.print(f"  [{WARN}]⚠ Model orchestrator: {e}[/]")
 
+    # Phase 6: Cognitive Optimization subsystems
+    mem_evolution = MemoryEvolution()
+    failure_analyzer = FailureAnalyzer()
+    strategy_optimizer = StrategyOptimizer()
+    knowledge_graph = KnowledgeGraph()
+    reflection_analytics = ReflectionAnalytics()
+    autonomous_reflector = AutonomousReflector(
+        failure_analyzer=failure_analyzer,
+        strategy_optimizer=strategy_optimizer,
+        reflection_analytics=reflection_analytics,
+    )
+    meta_agent = MetaLearningAgent(
+        memory_evolution=mem_evolution,
+        failure_analyzer=failure_analyzer,
+        strategy_optimizer=strategy_optimizer,
+        knowledge_graph=knowledge_graph,
+        reflection_analytics=reflection_analytics,
+        autonomous_reflector=autonomous_reflector,
+    )
+    console.print(f"  [{SUCCESS}]✓ Cognitive optimization: 6 subsystems active[/]")
+
+    # Wire cognitive hooks into agent
+    agent = Agent(
+        registry=registry, memory=memory, session=session,
+        failure_analyzer=failure_analyzer,
+        strategy_optimizer=strategy_optimizer,
+        reflection_analytics=reflection_analytics,
+        knowledge_graph=knowledge_graph,
+    )
+
     return {
         "agent": agent, "registry": registry, "memory": memory,
         "session": session, "event_bus": event_bus, "metrics": metrics,
@@ -336,6 +382,14 @@ def build_agent():
         "coordinator": coordinator,
         "executive": executive,
         "model_orch": model_orch,
+        # Phase 6
+        "mem_evolution": mem_evolution,
+        "failure_analyzer": failure_analyzer,
+        "strategy_optimizer": strategy_optimizer,
+        "knowledge_graph": knowledge_graph,
+        "reflection_analytics": reflection_analytics,
+        "autonomous_reflector": autonomous_reflector,
+        "meta_agent": meta_agent,
     }
 
 
@@ -660,6 +714,133 @@ def main():
                     console.print(f"    [{ACCENT}]{chain_name}:[/] {' → '.join(chain_models[:4])}")
             else:
                 console.print(f"  [{DIM}]No assignments yet.[/]")
+            continue
+
+        # ── Phase 6: Cognitive Optimization Commands ──────────
+        if cmd == "cognitive":
+            meta = ctx["meta_agent"]
+            health = meta.get_cognitive_health()
+            ct = Table(title="Cognitive Health Dashboard", box=box.SIMPLE_HEAVY,
+                       title_style=f"bold {BRAND}", header_style=f"bold {ACCENT}", border_style=DIM)
+            ct.add_column("Subsystem", style=f"bold {ACCENT}", width=22)
+            ct.add_column("Status", width=10)
+            ct.add_column("Details", style="white", max_width=40)
+            status_colors = {"healthy": SUCCESS, "active": SUCCESS, "learning": ACCENT,
+                             "idle": DIM, "empty": DIM, "warning": WARN, "critical": ERROR}
+            for name, data in health.get("subsystems", {}).items():
+                s = data.get("status", "unknown")
+                sc = status_colors.get(s, DIM)
+                details = ", ".join(f"{k}={v}" for k, v in data.items() if k != "status")
+                ct.add_row(name.replace("_", " ").title(), f"[{sc}]{s}[/]", details[:40])
+            console.print(ct)
+            overall = health.get("overall_status", "unknown")
+            oc = status_colors.get(overall, DIM)
+            console.print(f"\n  [{oc}]Overall: {overall.upper()}[/] | Cycles: {health.get('optimization_cycles', 0)}")
+            continue
+        if cmd == "optimize":
+            meta = ctx["meta_agent"]
+            console.print(f"\n  [{ACCENT}]🧠 Running cognitive optimization cycle...[/]\n")
+            with console.status(f"[{ACCENT}]Optimizing...", spinner="dots"):
+                result = meta.run_optimization_cycle()
+            console.print(f"  [{SUCCESS}]✓ Cycle #{result['cycle']} completed[/]")
+            for step_name, step_data in result.get("steps", {}).items():
+                if isinstance(step_data, dict) and "error" in step_data:
+                    console.print(f"    [{ERROR}]✗ {step_name}: {step_data['error']}[/]")
+                else:
+                    console.print(f"    [{SUCCESS}]✓ {step_name}[/]")
+            # Show recommendations if any
+            ref = result.get("steps", {}).get("autonomous_reflection", {})
+            recs = ref.get("recommendations", [])
+            if recs:
+                console.print(f"\n  [{ACCENT}]Recommendations:[/]")
+                for r in recs:
+                    console.print(f"    [{WARN}]→ {r}[/]")
+            continue
+        if cmd == "failures":
+            fa = ctx["failure_analyzer"]
+            stats = fa.get_stats()
+            if stats["total_failures"] == 0:
+                console.print(f"  [{SUCCESS}]No failures recorded yet — system is clean![/]")
+                continue
+            ft = Table(title="Failure Analysis", box=box.SIMPLE_HEAVY,
+                       title_style=f"bold {BRAND}", header_style=f"bold {ACCENT}", border_style=DIM)
+            ft.add_column("Metric", style=f"bold {ACCENT}")
+            ft.add_column("Value", style="white")
+            ft.add_row("Total Failures", str(stats["total_failures"]))
+            ft.add_row("Recovery Rate", f"{stats['recovery_rate']:.0%}")
+            ft.add_row("Hallucination Rate", f"{stats['hallucination_rate']:.0%}")
+            ft.add_row("Avg Retries", str(stats.get("avg_retry_count", 0)))
+            ft.add_row("Patterns Detected", str(stats.get("patterns_detected", 0)))
+            console.print(ft)
+            # Error distribution
+            dist = stats.get("error_distribution", {})
+            if dist:
+                console.print(f"\n  [{ACCENT}]Error Distribution:[/]")
+                for etype, count in sorted(dist.items(), key=lambda x: x[1], reverse=True):
+                    console.print(f"    [{WARN}]{etype}:[/] {count}")
+            # Top patterns
+            patterns = fa.get_patterns()[:3]
+            if patterns:
+                console.print(f"\n  [{ACCENT}]Top Patterns:[/]")
+                for p in patterns:
+                    console.print(
+                        f"    [{ERROR}]{p['error_type']}[/] + [{ACCENT}]{p['tool']}[/] "
+                        f"({p['occurrences']}x, recovery: {p['recovery_rate']:.0%})"
+                    )
+            continue
+        if cmd == "graph-k":
+            kg = ctx["knowledge_graph"]
+            stats = kg.get_stats()
+            if stats["total_concepts"] == 0:
+                console.print(f"  [{DIM}]Knowledge graph is empty. Ask some queries to populate it.[/]")
+                continue
+            gt = Table(title="Knowledge Graph", box=box.SIMPLE_HEAVY,
+                       title_style=f"bold {BRAND}", header_style=f"bold {ACCENT}", border_style=DIM)
+            gt.add_column("Metric", style=f"bold {ACCENT}")
+            gt.add_column("Value", style="white")
+            gt.add_row("Total Concepts", str(stats["total_concepts"]))
+            gt.add_row("Total Relationships", str(stats["total_relationships"]))
+            gt.add_row("Avg Frequency", str(stats.get("avg_frequency", 0)))
+            console.print(gt)
+            # Top concepts
+            top = stats.get("top_concepts", [])
+            if top:
+                console.print(f"\n  [{ACCENT}]Top Concepts:[/]")
+                for c in top[:8]:
+                    console.print(f"    [{BRAND}]{c['concept']}[/] (freq: {c['frequency']})")
+            # Mermaid export
+            mermaid = kg.export_mermaid(max_nodes=15)
+            console.print(f"\n  [{DIM}]Mermaid diagram (copy to mermaid.live):[/]")
+            console.print(f"  [{DIM}]{mermaid[:200]}{'...' if len(mermaid) > 200 else ''}[/]")
+            continue
+        if cmd == "strategies":
+            so = ctx["strategy_optimizer"]
+            stats = so.get_stats()
+            if stats["total_records"] == 0:
+                console.print(f"  [{DIM}]No strategy data yet. Ask some queries to build the performance matrix.[/]")
+                continue
+            st_t = Table(title="Strategy Performance", box=box.SIMPLE_HEAVY,
+                         title_style=f"bold {BRAND}", header_style=f"bold {ACCENT}", border_style=DIM)
+            st_t.add_column("Metric", style=f"bold {ACCENT}")
+            st_t.add_column("Value", style="white")
+            st_t.add_row("Total Records", str(stats["total_records"]))
+            st_t.add_row("Query Types Seen", str(stats["query_types_seen"]))
+            st_t.add_row("Tools Used", str(stats["tools_used"]))
+            st_t.add_row("Overall Success", f"{stats['overall_success_rate']:.0%}")
+            st_t.add_row("Avg Quality", f"{stats.get('avg_quality', 0):.2f}")
+            console.print(st_t)
+            # Performance matrix
+            matrix = so.get_performance_matrix()
+            if matrix:
+                console.print(f"\n  [{ACCENT}]Performance Matrix (QueryType × Tool):[/]")
+                for qtype, tools in matrix.items():
+                    console.print(f"\n    [{BRAND}]{qtype}:[/]")
+                    for tool, perf in tools.items():
+                        sc = SUCCESS if perf["success_rate"] >= 0.7 else (WARN if perf["success_rate"] >= 0.4 else ERROR)
+                        console.print(
+                            f"      [{ACCENT}]{tool}:[/] quality={perf['avg_quality']:.2f}, "
+                            f"success=[{sc}]{perf['success_rate']:.0%}[/], n={perf['count']}"
+                        )
             continue
 
         # ── Process query ────────────────────────────────────

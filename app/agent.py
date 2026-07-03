@@ -22,6 +22,9 @@ from app.config import (
     LOW_CONFIDENCE_THRESHOLD,
     MAX_REASONING_STEPS,
     MAX_RETRY_ATTEMPTS,
+    FAILURE_TRACKING_ENABLED,
+    STRATEGY_LEARNING_ENABLED,
+    KNOWLEDGE_GRAPH_ENABLED,
 )
 from app.core.registry import ToolRegistry
 from app.core.preprocessor import QueryPreprocessor
@@ -56,6 +59,11 @@ class Agent:
         reflection: ReflectionEngine | None = None,
         planner: DynamicPlanner | None = None,
         context_builder: ContextBuilder | None = None,
+        # Phase 6: Cognitive optimization hooks (all optional)
+        failure_analyzer=None,
+        strategy_optimizer=None,
+        reflection_analytics=None,
+        knowledge_graph=None,
     ):
         self.registry = registry
         self.memory = memory
@@ -65,6 +73,14 @@ class Agent:
         self.reflection = reflection or ReflectionEngine()
         self.planner = planner or DynamicPlanner()
         self.context_builder = context_builder or ContextBuilder()
+
+        # Phase 6: Cognitive subsystems
+        self._failure_analyzer = failure_analyzer
+        self._strategy_optimizer = strategy_optimizer
+        self._reflection_analytics = reflection_analytics
+        self._knowledge_graph = knowledge_graph
+        self._persona_name = "default"
+        self._policy_name = "balanced"
 
     def run(self, query: str, callbacks: dict | None = None) -> dict:
         """
@@ -215,6 +231,11 @@ class Agent:
                     response = "I encountered an error processing your query. Please try again."
                     self._store_interaction(original_query, response, "error", 0.0, steps, session_id)
                     tracer.save_trace()
+                    # Phase 6: Record failure
+                    self._record_failure(
+                        original_query, decision.tool, "tool_failure",
+                        decision.confidence, retry_count,
+                    )
                     return {"response": response, "tool_used": "error", "confidence": 0.0, "steps": steps, "plan": None}
 
             # ── Validate result ─────────────────────────────────
@@ -224,6 +245,11 @@ class Agent:
             if not validation.is_valid and retry_count < MAX_RETRY_ATTEMPTS:
                 retry_count += 1
                 tracer.add_step("retry", f"Validation failed, retry {retry_count}")
+                # Phase 6: Record validation failure
+                self._record_failure(
+                    original_query, decision.tool, "validation_fail",
+                    decision.confidence, retry_count,
+                )
                 # Try answer tool as fallback
                 if decision.tool != "answer":
                     current_query = original_query
@@ -244,6 +270,16 @@ class Agent:
                     f"useful={reflection_result.is_useful} action={reflection_result.suggested_action}",
                 )
 
+                # Phase 6: Record reflection analytics
+                self._record_reflection(
+                    original_query, decision.tool,
+                    reflection_result.quality_score,
+                    reflection_result.suggested_action,
+                    reflection_result.is_useful,
+                    was_retry=(retry_count > 0),
+                    step_count=step_num,
+                )
+
                 if callbacks.get("on_reflection"):
                     callbacks["on_reflection"]({
                         "is_useful": reflection_result.is_useful,
@@ -253,6 +289,12 @@ class Agent:
 
                 if reflection_result.should_retry and retry_count < MAX_RETRY_ATTEMPTS:
                     retry_count += 1
+                    # Phase 6: Record as failure when reflection triggers retry
+                    self._record_failure(
+                        original_query, decision.tool,
+                        "low_confidence" if decision.confidence < CONFIDENCE_THRESHOLD else "hallucination",
+                        decision.confidence, retry_count,
+                    )
                     if reflection_result.refined_query:
                         current_query = reflection_result.refined_query
                     tracer.add_step("refine", f"Retrying with: '{current_query[:60]}'")
@@ -264,6 +306,15 @@ class Agent:
                 original_query, response, decision.tool,
                 decision.confidence, steps, session_id,
             )
+
+            # Phase 6: Record successful strategy + extract knowledge
+            self._record_strategy(
+                original_query, decision.tool, decision.confidence,
+                quality_score=getattr(locals().get('reflection_result'), 'quality_score', 0.7),
+                success=True,
+            )
+            self._extract_knowledge(original_query, response)
+
             tracer.save_trace()
             return {
                 "response": response,
@@ -349,3 +400,69 @@ class Agent:
             confidence=confidence,
         )
         self.memory.store(entry)
+
+    # ─── Phase 6: Cognitive Hooks ───────────────────────────────
+
+    def set_persona_policy(self, persona: str, policy: str) -> None:
+        """Set current persona and policy names for strategy recording."""
+        self._persona_name = persona
+        self._policy_name = policy
+
+    def _record_failure(
+        self, query: str, tool: str, error_type: str,
+        confidence: float, retry_count: int,
+    ) -> None:
+        """Record a failure in the cognitive failure analyzer."""
+        if not self._failure_analyzer or not FAILURE_TRACKING_ENABLED:
+            return
+        try:
+            self._failure_analyzer.record_from_params(
+                query=query, tool_used=tool, error_type=error_type,
+                confidence=confidence, retry_count=retry_count,
+            )
+        except Exception as e:
+            logger.debug(f"Failure recording failed: {e}")
+
+    def _record_strategy(
+        self, query: str, tool: str, confidence: float,
+        quality_score: float = 0.7, success: bool = True,
+    ) -> None:
+        """Record a strategy outcome in the cognitive strategy optimizer."""
+        if not self._strategy_optimizer or not STRATEGY_LEARNING_ENABLED:
+            return
+        try:
+            self._strategy_optimizer.record_from_params(
+                query=query, tool_used=tool, confidence=confidence,
+                quality_score=quality_score, success=success,
+                persona=self._persona_name, policy=self._policy_name,
+            )
+        except Exception as e:
+            logger.debug(f"Strategy recording failed: {e}")
+
+    def _record_reflection(
+        self, query: str, tool: str, quality_score: float,
+        action: str, success: bool, was_retry: bool = False,
+        step_count: int = 1,
+    ) -> None:
+        """Record a reflection outcome in the cognitive reflection analytics."""
+        if not self._reflection_analytics:
+            return
+        try:
+            self._reflection_analytics.record_reflection(
+                query=query, tool=tool, quality_score=quality_score,
+                action=action, success=success, was_retry=was_retry,
+                step_count=step_count,
+            )
+        except Exception as e:
+            logger.debug(f"Reflection analytics recording failed: {e}")
+
+    def _extract_knowledge(
+        self, query: str, response: str,
+    ) -> None:
+        """Extract concepts from an interaction into the knowledge graph."""
+        if not self._knowledge_graph or not KNOWLEDGE_GRAPH_ENABLED:
+            return
+        try:
+            self._knowledge_graph.extract_and_add(query, response)
+        except Exception as e:
+            logger.debug(f"Knowledge extraction failed: {e}")

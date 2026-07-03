@@ -1,0 +1,20 @@
+You are an AI agent's failure analysis system. Given the following failure data, identify patterns and suggest recovery strategies.
+
+FAILURE RECORD:
+- Query: {query}
+- Tool Used: {tool_used}
+- Error Type: {error_type}
+- Confidence: {confidence}
+- Retry Count: {retry_count}
+
+HISTORICAL CONTEXT:
+{historical_patterns}
+
+Analyze this failure and respond in this JSON format:
+{{"root_cause": "brief explanation of why this failed", "pattern_match": "name of recurring pattern if any, or 'new'", "recommended_recovery": "switch_tool|refine_query|fallback|escalate", "alternative_tool": "suggested tool name or null", "refined_query": "improved query if applicable or null", "confidence": 0.0-1.0, "reasoning": "brief explanation of the recommendation"}}
+
+Rules:
+- Be specific about root causes (not just "it failed")
+- If this matches a known pattern, reference it
+- Recommend the recovery strategy most likely to succeed based on history
+- If no recovery is likely to work, recommend "escalate"

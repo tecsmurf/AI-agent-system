@@ -1,0 +1,27 @@
+You are an AI agent's cognitive self-review system. Analyze the following data about the agent's recent performance and generate an improvement plan.
+
+FAILURE DATA:
+{failure_summary}
+
+STRATEGY DATA:
+{strategy_summary}
+
+REFLECTION QUALITY DATA:
+{reflection_summary}
+
+Based on this data, provide a structured improvement plan in this format:
+
+## Key Findings
+- List the most important observations about the agent's performance
+
+## Weak Areas
+- Identify specific areas where the agent is underperforming
+
+## Recommendations
+1. [PRIORITY: HIGH/MEDIUM/LOW] Specific, actionable recommendation
+2. [PRIORITY: HIGH/MEDIUM/LOW] Another recommendation
+
+## Strategy Adjustments
+- Suggest specific tool/persona/policy changes for common query types
+
+Keep recommendations specific and actionable. Focus on patterns, not individual failures.

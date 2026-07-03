@@ -2,7 +2,7 @@
 
 ## System Architecture
 
-The AI Agent System is organized into 11 major subsystems:
+The AI Agent System is organized into 12 major subsystems:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -34,7 +34,12 @@ The AI Agent System is organized into 11 major subsystems:
 │Preproc │ Policy │ Vector │ Claude │                    │
 │Knowldg │        │ Embed  │ HF     │                    │
 │Persona │        │ Sync   │        │                    │
-├────────┴────────┴────────┴────────┴──────────────────┤
+├────────┴────────┴────────┴────────────────────────────┤
+│             Cognitive Optimization (Phase 6)                │
+│  MemoryEvolution │ FailureAnalyzer │ StrategyOptimizer      │
+│  KnowledgeGraph  │ ReflectionAnalytics │ AutonomousReflector│
+│                  MetaLearningAgent (Supervisor)              │
+├──────────────────────────────────────────────────────┤
 │                    Tool Layer                          │
 │         (Search, Summarize, Answer, Calculate)         │
 └──────────────────────────────────────────────────────┘
@@ -95,6 +100,16 @@ Model Orchestrator (select optimal model for agent)
 ┌─── Browse ──────────────────────────────────────────┐
 │ BrowserAgent (navigate → extract → return)          │
 └──────────────────────────────────────────────────────┘
+
+┌─── Cognitive Feedback Loop ───────────────────────────┐
+│ MetaLearningAgent (supervises all subsystems)         │
+│   └─→ MemoryEvolution (decay, reinforce, anchor)      │
+│   └─→ FailureAnalyzer (patterns, recovery)            │
+│   └─→ StrategyOptimizer (tool×persona×policy)        │
+│   └─→ KnowledgeGraph (concepts, relationships)       │
+│   └─→ ReflectionAnalytics (quality trends)           │
+│   └─→ AutonomousReflector (self-review)              │
+└──────────────────────────────────────────────────────┘
 ```
 
 ## Model Orchestration Flow
@@ -128,15 +143,16 @@ Runtime: get_model_for(agent) → optimal model key
 ```
 app/
 ├── main.py, agent.py, config.py, provider.py
-├── core/                  (15 modules — registry, session, events, state, metrics...)
+├── core/                  (14 modules — registry, session, events, state, metrics...)
 ├── reasoning/             (4 modules — decisions, reflection, planning, policies)
-├── memory/                (8 modules — store, embeddings, vector, retrieval, sync...)
-├── agents/                (6 modules — 4 specialists, coordinator, protocols)
+├── memory/                (10 modules — store, embeddings, vector, retrieval, sync...)
+├── agents/                (7 modules — 4 specialists, coordinator, protocols, base)
 ├── workflow/              (6 modules — planner, executor, checkpoint, engine, monitor)
-├── browser/               (3 modules — agent, actions, models)
+├── browser/               (3 modules — agent, actions, init)
 ├── executive/             (2 modules — orchestrator, init)
-├── model_orchestration/   (5 modules — discovery, capability, hardware, fallback, orchestrator)
-├── models/                (8 modules — 5 providers, base, manager, data models)
+├── model_orchestration/   (6 modules — discovery, capability, hardware, fallback, orchestrator)
+├── cognitive/             (8 modules — meta_agent, memory_evolution, failure_analysis, strategy, knowledge_graph, reflection_analytics, autonomous_reflection)
+├── models/                (9 modules — 5 providers, base, manager, data models)
 ├── tools/                 (4 modules — search, answer, summarize, calculate)
 ├── plugins/               (2 modules — loader, example)
 ├── streaming/             (1 module — token streaming)

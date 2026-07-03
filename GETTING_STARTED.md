@@ -9,7 +9,7 @@
 
 | Requirement | Version | Required? |
 |-------------|---------|-----------|
-| Python | 3.12+ | ✅ Yes |
+| Python | 3.14+ | ✅ Yes |
 | Ollama | Latest | ✅ For local LLM (default) |
 | Git | Any | Optional |
 | ChromaDB | Latest | Optional (for production vector store) |
@@ -138,7 +138,7 @@ venv\Scripts\activate
 python -m pytest tests/ -v
 ```
 
-### Expected Test Output (86/86 passing):
+### Expected Test Output (155/155 passing):
 
 ```
 ============================= test session starts =============================
@@ -149,10 +149,13 @@ tests/test_memory.py             ... 7 passed
 tests/test_new_systems.py        ... 19 passed
 tests/test_phase3_memory.py      ... 18 passed
 tests/test_phase4_agents.py      ... 18 passed
+tests/test_phase5_workflow.py    ... 29 passed
+tests/test_model_orchestration.py ... passed
+tests/test_phase6_cognitive.py   ... passed
 tests/test_preprocessor.py       ... 10 passed
 tests/test_registry.py           ... 7 passed
 
-============================= 86 passed in 12.83s =============================
+============================= 155 passed ======================================
 ```
 
 > **Note:** Tests do NOT require Ollama to be running.
@@ -403,8 +406,9 @@ ai-agent-system/
 │   │   ├── documents/       ← Markdown memory files
 │   │   ├── vectors/         ← Embedding vectors
 │   │   └── sync/            ← Cloud sync mirror
-│   └── logs/                ← Agent logs
-├── docs/                    ← Architecture docs
+│   ├── logs/                ← Agent logs
+│   └── cognitive/           ← Phase 6 cognitive data
+├── docs/                    ← Architecture docs (phases 1-6)
 ├── benchmarks/              ← Performance evaluation
 ├── PROJECT_CONTEXT.md       ← Full project context
 ├── GETTING_STARTED.md       ← This file
@@ -424,12 +428,12 @@ ai-agent-system/
 | **Phase 4** — Multi-Agent System | ✅ Done | 4 specialists (Researcher, Coder, Critic, Analyst), coordinator with single/parallel/critique modes, event integration |
 | **Phase 5** — Autonomous Execution | ✅ Done | Workflow engine, recursive planner, autonomous executor, checkpoints, browser agent, executive orchestrator |
 | **Model Orchestration** | ✅ Done | Auto-discovery, capability scoring, hardware analysis, fallback routing, dynamic agent-to-model assignment |
+| **Phase 6** — Cognitive Optimization | ✅ Done | Memory evolution, failure analysis, strategy optimization, knowledge graph, reflection analytics, autonomous reflector, meta-learning agent |
 
 ## Phases Upcoming
 
 | Phase | Status | What It Will Do |
 |-------|--------|-----------------|
-| **Phase 6** — Cognitive Optimization | 🔲 Planned | Failure learning, knowledge graphs, meta-supervisor, self-improvement |
 | **Phase 7** — Production Runtime | 🔲 Planned | Dashboard, API layer, enterprise integrations, production monitoring |
 
 ---
@@ -459,7 +463,10 @@ python -m pytest tests/ -v
 # Run only Phase 5 tests
 python -m pytest tests/test_phase5_workflow.py -v
 
-# Run only Model orchestration tests (40)
+# Run only Phase 6 cognitive tests
+python -m pytest tests/test_phase6_cognitive.py -v
+
+# Run only Model orchestration tests
 python -m pytest tests/test_model_orchestration.py -v
 
 # Run tests with short output
@@ -467,4 +474,7 @@ python -m pytest tests/ --tb=short
 
 # Check what files exist in memory
 dir data\memory\documents /s
+
+# Check cognitive data
+dir data\cognitive
 ```

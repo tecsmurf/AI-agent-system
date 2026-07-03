@@ -10,7 +10,7 @@ build/
 # Virtual environment
 venv/
 .venv/
-
+venv_old/
 # IDE
 .vscode/
 .idea/
@@ -29,3 +29,8 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+build_summary.md
+PROJECT_CONTEXT.md
+
+new_phases.md
