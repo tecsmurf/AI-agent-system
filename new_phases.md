@@ -65,54 +65,87 @@ memory_evolution/
 
 ---
 
-# Phase 7 — Production Runtime & AI Control Center
+# Phase 7 — Voice Agent & Desktop UI
 
 ## Goal
-Transform the runtime into production-ready AI operating infrastructure with observability, integrations, monitoring, and deployment systems.
+Transform the AI Agent System into a voice-controlled personal AI assistant with a modern desktop UI. The Voice Agent sits at the top of the agent hierarchy and commands all subsystems.
+
+> **Status: ✅ COMPLETE — Implemented 2026-08**
 
 ## Features
 
-- [ ] AI runtime control center dashboard
-- [ ] Real-time reasoning visualization
-- [ ] Live execution traces & event streams
-- [ ] Active agent monitoring & state visualization
-- [ ] Memory browser & semantic search UI
-- [ ] Knowledge graph visualization
-- [ ] Metrics dashboard (tokens, latency, retrieval, reflection)
-- [ ] Execution graph viewer
-- [ ] Model/persona/policy switching via UI
-- [ ] Runtime telemetry & diagnostics
-- [ ] Runtime API layer (REST, WebSocket, SDK)
-- [ ] Enterprise integrations (GitHub, Jira, Slack, Notion, Google Drive)
-- [ ] Authentication & deployment pipelines
-- [ ] Production hardening & workflow optimization
+- [x] Voice Agent as top-level commander (commands all agents)
+- [x] Whisper STT (local speech-to-text, offline capable)
+- [x] pyttsx3 TTS (local text-to-speech, OS-native)
+- [x] Voice command routing (40+ intent patterns)
+- [x] Push-to-talk, continuous listening, and wake word modes
+- [x] CustomTkinter dark-themed desktop UI
+- [x] Chat interface with voice & text input
+- [x] Sidebar navigation (Overview, Cognitive, Metrics, Settings)
+- [x] Animated voice button with pulse effect
+- [x] Cognitive health dashboard in UI
+- [x] Model/persona switching via voice & UI
+- [x] Conversation history tracking
+- [x] Background thread processing (non-blocking UI)
 
 ### Architecture Additions
 
 ```
-dashboard/
-orchestration_ui/
-memory_visualizer/
-realtime_events/
-telemetry/
-monitoring/
-api/
-websocket_gateway/
-sdk/
-integrations/
-enterprise_connectors/
+app/voice/
+  listener.py         # Microphone capture + VAD
+  transcriber.py      # Whisper STT (local)
+  speaker.py          # pyttsx3 TTS (local)
+  commander.py        # Intent parsing + command routing
+  agent.py            # Pipeline coordinator
+
+app/ui/
+  theme.py            # Dark theme constants
+  widgets.py          # Custom widgets
+  app.py              # Main desktop application
+```
+
+---
+
+# Phase 8 — Desktop Automation & Telegram
+
+## Goal
+Add desktop automation capabilities and Telegram bot integration so the voice agent can control the OS, manage emails, and be accessed remotely.
+
+## Features
+
+- [ ] Desktop automation (mouse/keyboard control via pyautogui)
+- [ ] Window management (open, close, resize, focus)
+- [ ] Application launching (subprocess)
+- [ ] Email management (IMAP/SMTP)
+- [ ] File operations (browse, move, copy, organize)
+- [ ] Screenshot capture & analysis
+- [ ] Clipboard management
+- [ ] Scheduled tasks (cron-like)
+- [ ] Telegram bot integration (python-telegram-bot)
+- [ ] Voice message transcription (Whisper on Telegram voice notes)
+- [ ] Remote command execution via Telegram
+- [ ] System monitoring & notifications
+
+### Architecture Additions
+
+```
+app/desktop/
+  automation.py       # pyautogui mouse/keyboard
+  windows.py          # Window management
+  launcher.py         # App launching
+  email_agent.py      # IMAP/SMTP
+  file_ops.py         # File operations
+  scheduler.py        # Scheduled tasks
+
+app/telegram/
+  bot.py              # Telegram bot
+  handlers.py         # Command handlers
+  voice_handler.py    # Voice message processing
 ```
 
 ---
 
 # Delayed Features
-
-## Voice Runtime (Delayed)
-
-Reason: Latency complexity, streaming sync issues, debugging difficulty.
-
-- Real-time voice pipeline (Whisper STT, TTS, interrupt handling)
-- Full conversational voice runtime
 
 ## Distributed Runtime (Delayed)
 

@@ -2,12 +2,16 @@
 
 ## System Architecture
 
-The AI Agent System is organized into 12 major subsystems:
+The AI Agent System is organized into 14 major subsystems:
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                    CLI Interface                       │
-│           (Rich panels, graphs, personas)              │
+│              🎙️ Voice Agent (Commander)                 │
+│    Whisper STT → Intent Parser → Commander → TTS      │
+│    (40+ voice commands, routes to ALL subsystems)     │
+├──────────────────────────────────────────────────────┤
+│      Desktop UI (CustomTkinter)  │  CLI (Rich)        │
+│    Chat, VoiceBtn, CogPanel      │  Panels, Graphs    │
 ├──────────────────────────────────────────────────────┤
 │               Executive Orchestrator                    │
 │        (Intent classification, smart routing)           │

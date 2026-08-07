@@ -169,6 +169,9 @@ def show_help():
   [{ACCENT}]failures[/]                  Show failure analysis summary
   [{ACCENT}]graph-k[/]                   Show knowledge graph stats
   [{ACCENT}]strategies[/]                Show learned strategy performance
+  [{ACCENT}]cognitive-report[/]           Full cognitive optimization report
+  [{ACCENT}]ui[/]                        Launch desktop UI with voice control
+  [{ACCENT}]voice[/]                     Enable voice mode in terminal
   [{ACCENT}]clear[/]                     Clear the screen
   [{ACCENT}]help[/]                      Show this help
 
@@ -369,6 +372,8 @@ def build_agent():
         strategy_optimizer=strategy_optimizer,
         reflection_analytics=reflection_analytics,
         knowledge_graph=knowledge_graph,
+        memory_evolution=mem_evolution,
+        meta_agent=meta_agent,
     )
 
     return {
@@ -441,6 +446,79 @@ def main():
         if cmd == "memory": show_memory(memory); continue
         if cmd == "metrics": show_metrics(metrics); continue
         if cmd == "personas": show_personas(persona_mgr); continue
+
+        # ── Phase 7: Desktop UI & Voice ───────────────────────
+        if cmd == "ui":
+            console.print(f"\n  [{ACCENT}]🖥️  Launching desktop UI...[/]\n")
+            try:
+                from app.ui.app import launch_desktop_app
+                launch_desktop_app(ctx)
+            except ImportError as e:
+                console.print(f"  [{ERROR}]Missing dependency: {e}[/]")
+                console.print(f"  [{DIM}]Install with: pip install customtkinter openai-whisper pyttsx3 sounddevice numpy[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]UI launch failed: {e}[/]")
+            continue
+        if cmd == "voice":
+            console.print(f"\n  [{ACCENT}]🎤 Voice mode enabled. Speak or type 'voice off' to disable.[/]\n")
+            try:
+                from app.voice.agent import VoiceAgent
+                from app.config import (
+                    WHISPER_MODEL, VOICE_LANGUAGE, VOICE_MODE,
+                    VOICE_SILENCE_THRESHOLD, VOICE_RECORD_SECONDS,
+                    VOICE_TTS_RATE, VOICE_TTS_VOLUME, VOICE_WAKE_WORD,
+                )
+                voice_agent = VoiceAgent(
+                    context=ctx,
+                    whisper_model=WHISPER_MODEL,
+                    language=VOICE_LANGUAGE,
+                    voice_mode=VOICE_MODE,
+                    silence_threshold=VOICE_SILENCE_THRESHOLD,
+                    record_seconds=VOICE_RECORD_SECONDS,
+                    tts_rate=VOICE_TTS_RATE,
+                    tts_volume=VOICE_TTS_VOLUME,
+                    wake_word=VOICE_WAKE_WORD,
+                )
+                voice_agent.start()
+                console.print(f"  [{SUCCESS}]✓ Voice agent started. Press Enter to capture voice, type to send text.[/]")
+                while True:
+                    try:
+                        vinput = Prompt.ask(f"[bold {ACCENT}]🎤[/]")
+                    except (KeyboardInterrupt, EOFError):
+                        break
+                    if vinput.strip().lower() in ("voice off", "exit", "quit"):
+                        break
+                    if not vinput.strip():
+                        # Empty input = push-to-talk capture
+                        console.print(f"  [{THINK}]⟡ Listening...[/]")
+                        voice_agent.capture_and_process()
+                        import time; time.sleep(6)  # Wait for capture pipeline
+                        history = voice_agent.get_conversation_history()
+                        if history:
+                            last = history[-1]
+                            console.print(f"  [{ACCENT}]You said:[/] {last.get('user', '')}")
+                            console.print(Panel(
+                                Markdown(last.get('response', 'No response')),
+                                title=f"[bold {SUCCESS}]Response[/]",
+                                border_style=SUCCESS, box=box.ROUNDED, padding=(1, 2),
+                            ))
+                    else:
+                        # Text input through voice commander
+                        result = voice_agent.process_text(vinput.strip())
+                        console.print(Panel(
+                            Markdown(result.get('response', 'No response')),
+                            title=f"[bold {SUCCESS}]Response[/]",
+                            subtitle=f"[{DIM}]intent={result.get('intent', '?')}[/]",
+                            border_style=SUCCESS, box=box.ROUNDED, padding=(1, 2),
+                        ))
+                voice_agent.stop()
+                console.print(f"  [{DIM}]Voice mode disabled.[/]")
+            except ImportError as e:
+                console.print(f"  [{ERROR}]Missing dependency: {e}[/]")
+                console.print(f"  [{DIM}]Install with: pip install openai-whisper pyttsx3 sounddevice numpy[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]Voice mode failed: {e}[/]")
+            continue
         if cmd == "prompts":
             for p in ctx["prompt_mgr"].list_prompts():
                 console.print(f"  [{ACCENT}]{p['name']}[/] ({p['size_bytes']} bytes)")
@@ -841,6 +919,15 @@ def main():
                             f"      [{ACCENT}]{tool}:[/] quality={perf['avg_quality']:.2f}, "
                             f"success=[{sc}]{perf['success_rate']:.0%}[/], n={perf['count']}"
                         )
+            continue
+        if cmd == "cognitive-report":
+            meta = ctx["meta_agent"]
+            report = meta.get_optimization_report()
+            console.print(Panel(
+                Markdown(report),
+                title=f"[bold {BRAND}]Cognitive Optimization Report[/]",
+                border_style=BRAND, box=box.ROUNDED, padding=(1, 2),
+            ))
             continue
 
         # ── Process query ────────────────────────────────────

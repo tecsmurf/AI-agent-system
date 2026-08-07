@@ -54,6 +54,12 @@ pip install google-api-python-client google-auth
 
 # For OpenAI embeddings/models
 pip install openai
+
+# For Phase 7: Voice Agent (local STT/TTS)
+pip install openai-whisper pyttsx3 sounddevice numpy scipy
+
+# For Phase 7: Desktop UI
+pip install customtkinter
 ```
 
 ---

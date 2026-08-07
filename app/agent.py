@@ -25,6 +25,7 @@ from app.config import (
     FAILURE_TRACKING_ENABLED,
     STRATEGY_LEARNING_ENABLED,
     KNOWLEDGE_GRAPH_ENABLED,
+    AUTO_OPTIMIZATION_INTERVAL,
 )
 from app.core.registry import ToolRegistry
 from app.core.preprocessor import QueryPreprocessor
@@ -64,6 +65,8 @@ class Agent:
         strategy_optimizer=None,
         reflection_analytics=None,
         knowledge_graph=None,
+        memory_evolution=None,
+        meta_agent=None,
     ):
         self.registry = registry
         self.memory = memory
@@ -79,8 +82,11 @@ class Agent:
         self._strategy_optimizer = strategy_optimizer
         self._reflection_analytics = reflection_analytics
         self._knowledge_graph = knowledge_graph
+        self._memory_evolution = memory_evolution
+        self._meta_agent = meta_agent
         self._persona_name = "default"
         self._policy_name = "balanced"
+        self._query_count = 0
 
     def run(self, query: str, callbacks: dict | None = None) -> dict:
         """
@@ -103,6 +109,10 @@ class Agent:
         tracer = ExecutionTracer(session_id, query)
         steps: list[AgentStep] = []
 
+        # Phase 6: Increment query counter and check auto-optimization
+        self._query_count += 1
+        self._maybe_auto_optimize()
+
         # ── Step 1: Preprocess ───────────────────────────────────
         cleaned_query = self.preprocessor.process(query)
         if cleaned_query != query:
@@ -120,6 +130,8 @@ class Agent:
             if results:
                 entry = results[-1]
                 response = f"From memory: {entry.response}"
+                # Phase 6: Reinforce accessed memories
+                self._reinforce_memory(entry.query)
                 self._store_interaction(query, response, "memory", 1.0, steps, session_id)
                 tracer.add_step("memory_recall", f"Found {len(results)} entries")
                 tracer.save_trace()
@@ -175,10 +187,13 @@ class Agent:
             if callbacks.get("on_thinking"):
                 callbacks["on_thinking"](f"Step {step_num}: Analyzing query...")
 
+            # Phase 6: Get strategy hint for this query type
+            strategy_hint = self._get_strategy_hint(current_query)
+
             decision = get_tool_decision(
                 current_query,
                 self.registry.get_tools_prompt(),
-                context,
+                context + strategy_hint,
             )
             tracer.add_step(
                 "decide",
@@ -466,3 +481,48 @@ class Agent:
             self._knowledge_graph.extract_and_add(query, response)
         except Exception as e:
             logger.debug(f"Knowledge extraction failed: {e}")
+
+    def _maybe_auto_optimize(self) -> None:
+        """Trigger a cognitive optimization cycle every N queries."""
+        if not self._meta_agent:
+            return
+        if self._query_count % AUTO_OPTIMIZATION_INTERVAL == 0 and self._query_count > 0:
+            try:
+                result = self._meta_agent.run_optimization_cycle()
+                logger.info(
+                    f"Auto-optimization cycle #{result['cycle']} completed "
+                    f"after {self._query_count} queries"
+                )
+            except Exception as e:
+                logger.debug(f"Auto-optimization failed: {e}")
+
+    def _get_strategy_hint(self, query: str) -> str:
+        """Build a strategy hint from the optimizer for the LLM context."""
+        if not self._strategy_optimizer or not STRATEGY_LEARNING_ENABLED:
+            return ""
+        try:
+            rec_tool = self._strategy_optimizer.recommend_tool(query)
+            rec_persona = self._strategy_optimizer.recommend_persona(query)
+            hints = []
+            if rec_tool:
+                hints.append(
+                    f"Based on past performance, the tool '{rec_tool[0]}' "
+                    f"(avg quality: {rec_tool[1]:.0%}) works best for this type of query."
+                )
+            if rec_persona:
+                hints.append(f"Recommended persona: {rec_persona}.")
+            if hints:
+                return "\n\nStrategy hint: " + " ".join(hints)
+        except Exception as e:
+            logger.debug(f"Strategy hint failed: {e}")
+        return ""
+
+    def _reinforce_memory(self, doc_id: str) -> None:
+        """Reinforce a memory's importance when it is recalled."""
+        if not self._memory_evolution:
+            return
+        try:
+            self._memory_evolution.reinforce(doc_id)
+            logger.debug(f"Reinforced memory: {doc_id}")
+        except Exception as e:
+            logger.debug(f"Memory reinforcement failed: {e}")

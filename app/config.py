@@ -91,6 +91,21 @@ STRATEGY_LEARNING_ENABLED = True
 KNOWLEDGE_GRAPH_ENABLED = True
 AUTO_OPTIMIZATION_INTERVAL = 50     # run optimization every N queries
 
+# ─── Phase 7: Voice Agent ─────────────────────────────────
+VOICE_ENABLED = True
+WHISPER_MODEL = "base"               # tiny, base, small, medium, large
+VOICE_LANGUAGE = "en"
+VOICE_SILENCE_THRESHOLD = 500        # energy threshold for VAD
+VOICE_RECORD_SECONDS = 5             # max recording per utterance
+VOICE_TTS_RATE = 175                 # speech rate (words per minute)
+VOICE_TTS_VOLUME = 0.9               # TTS volume (0.0–1.0)
+VOICE_MODE = "push_to_talk"          # push_to_talk, continuous, wake_word
+VOICE_WAKE_WORD = "hey agent"
+
+# Phase 7: Desktop UI
+UI_THEME = "dark"
+UI_WINDOW_SIZE = "1200x800"
+
 # ─── Logging Settings ──────────────────────────────────────────────
 LOG_FILE = os.path.join(LOG_DIR, "agent.log")
 LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s"

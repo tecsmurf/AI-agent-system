@@ -5,7 +5,7 @@ requests>=2.31.0
 ollama>=0.4.0
 pydantic>=2.0.0
 
-# UI
+# UI (Terminal)
 rich>=13.0.0
 
 # Testing
@@ -13,3 +13,13 @@ pytest>=8.0.0
 
 # Utilities
 python-dateutil>=2.8.0
+
+# ─── Phase 7: Voice Agent (optional) ────────────────────────────
+openai-whisper>=20231117
+pyttsx3>=2.90
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Phase 7: Desktop UI (optional)
+customtkinter>=5.2.0

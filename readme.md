@@ -4,16 +4,16 @@
 
 ### Autonomous Modular AI Agent Framework
 
-*Intelligent Model Orchestration · Multi-Agent Coordination · Autonomous Workflows · Persistent Semantic Memory · Cognitive Meta-Learning*
+*Intelligent Model Orchestration · Multi-Agent Coordination · Autonomous Workflows · Voice-Controlled Assistant · Cognitive Meta-Learning*
 
 [![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](#technologies)
-[![Tests](https://img.shields.io/badge/tests-155%20passing-22c55e?style=flat-square)](#running-tests)
-[![Lines of Code](https://img.shields.io/badge/lines-12%2C200%2B-8b5cf6?style=flat-square)](#project-metrics)
-[![Phase](https://img.shields.io/badge/phase-6%20of%207-f59e0b?style=flat-square)](#roadmap)
+[![Tests](https://img.shields.io/badge/tests-222%20passing-22c55e?style=flat-square)](#running-tests)
+[![Lines of Code](https://img.shields.io/badge/lines-14%2C500%2B-8b5cf6?style=flat-square)](#project-metrics)
+[![Phase](https://img.shields.io/badge/phase-7%20of%208-f59e0b?style=flat-square)](#roadmap)
 
 ---
 
-A production-grade agentic AI runtime built from scratch — not a chatbot, not an API wrapper, but a **reusable AI systems runtime** that reasons, plans, executes, validates, self-corrects, remembers, coordinates specialized agents, orchestrates across multiple models, and learns from its own failures.
+A production-grade agentic AI runtime built from scratch — not a chatbot, not an API wrapper, but a **reusable AI systems runtime** that reasons, plans, executes, validates, self-corrects, remembers, coordinates specialized agents, orchestrates across multiple models, learns from failures, and takes voice commands.
 
 </div>
 
@@ -54,17 +54,18 @@ A production-grade agentic AI runtime built from scratch — not a chatbot, not 
 
 | Metric | Value |
 |---|---|
-| **Python source files** | 91 |
-| **Application code** | ~10,700 lines |
-| **Test code** | ~1,600 lines |
-| **Test cases** | 155 (all passing) |
+| **Python source files** | 100+ |
+| **Application code** | ~12,500 lines |
+| **Test code** | ~2,000 lines |
+| **Test cases** | 222+ (all passing) |
 | **Specialist agents** | 4 (Researcher, Coder, Critic, Analyst) |
 | **LLM providers** | 5 (Ollama, OpenAI, Groq, Anthropic, HuggingFace) |
 | **Model families profiled** | 15+ |
 | **Embedding providers** | 3 (Ollama, OpenAI, TF-IDF fallback) |
 | **Agent states** | 11 (finite state machine) |
 | **Cognitive subsystems** | 7 (Phase 6) |
-| **Phases completed** | 6 of 7 |
+| **Voice intents** | 40+ (Phase 7) |
+| **Phases completed** | 7 of 8 |
 
 ---
 
@@ -74,7 +75,17 @@ The system is organized as a layered architecture where each layer handles a dis
 
 ```mermaid
 graph TB
+    subgraph Voice["🎙️ Voice Agent (Phase 7)"]
+        VA["Voice Agent Commander"]
+        STT["Whisper STT"]
+        TTS["pyttsx3 TTS"]
+        IP["Intent Parser"]
+        STT --> IP --> VA
+        VA --> TTS
+    end
+
     subgraph Interface["🖥️ Interface Layer"]
+        DUI["Desktop UI<br/><i>CustomTkinter</i>"]
         CLI["Rich CLI<br/><i>main.py</i>"]
     end
 
@@ -158,13 +169,19 @@ graph TB
         PL["Plugin System"]
     end
 
+    VA --> EO
+    VA --> AG
+    VA --> AC
+    VA --> WF
+    VA --> MA
+    DUI --> VA
     CLI --> EO
     EO --> AG
     EO --> WF
     EO --> BA
     EO --> AC
-    MO -.->|assigns models| AG
-    MO -.->|assigns models| AC
+    MO -.- |assigns models| AG
+    MO -.- |assigns models| AC
     AG --> LD
     AG --> RE
     AG --> DP
@@ -174,10 +191,11 @@ graph TB
     WF --> AC
     AG --> SM
     AG --> SR
-    Cognitive -.->|optimizes| AG
-    EB -.->|events| MC
-    EB -.->|events| LOG
+    Cognitive -.- |optimizes| AG
+    EB -.- |events| MC
+    EB -.- |events| LOG
 
+    style Voice fill:#f43f5e,stroke:#e11d48,color:#fff
     style Interface fill:#a855f7,stroke:#7c3aed,color:#fff
     style Executive fill:#06b6d4,stroke:#0891b2,color:#fff
     style Orchestration fill:#f59e0b,stroke:#d97706,color:#fff

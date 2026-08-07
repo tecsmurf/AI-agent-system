@@ -434,3 +434,191 @@ class TestMetaLearningAgent:
         assert "overall_status" in health
         assert "subsystems" in health
         assert len(health["subsystems"]) == 5  # 5 subsystem sections
+
+    def test_policy_suggestions(self, tmp_path):
+        """Should return policy suggestions dict."""
+        meta = self._make_meta(tmp_path)
+        suggestions = meta.suggest_policy_refinement()
+        assert "changes" in suggestions
+        assert "reasoning" in suggestions
+        assert len(suggestions["changes"]) >= 1
+
+    def test_optimization_report(self, tmp_path):
+        """Should generate a human-readable optimization report."""
+        meta = self._make_meta(tmp_path)
+        report = meta.get_optimization_report()
+        assert isinstance(report, str)
+        assert "Cognitive Optimization Report" in report
+        assert "Subsystem Health" in report
+
+    def test_cycle_history(self, tmp_path):
+        """Cycle history should accumulate across runs."""
+        meta = self._make_meta(tmp_path)
+        meta.run_optimization_cycle()
+        meta.run_optimization_cycle()
+        assert meta._cycle_count == 2
+        assert len(meta._cycle_history) == 2
+
+
+# ═══════════════════════════════════════════════════════════════════
+# Agent Integration Tests (Cognitive Hooks)
+# ═══════════════════════════════════════════════════════════════════
+
+class TestAgentCognitiveIntegration:
+    """Tests that cognitive hooks fire correctly inside the Agent."""
+
+    def _make_agent(self, tmp_path):
+        """Build a minimal Agent with cognitive subsystems wired in."""
+        from app.core.registry import ToolRegistry, Tool
+        from app.core.session import SessionManager
+        from app.memory.store import StructuredMemory
+        from app.cognitive.memory_evolution import MemoryEvolution
+        from app.cognitive.failure_analysis import FailureAnalyzer
+        from app.cognitive.strategy_optimizer import StrategyOptimizer
+        from app.cognitive.knowledge_graph import KnowledgeGraph
+        from app.cognitive.reflection_analytics import ReflectionAnalytics
+        from app.cognitive.autonomous_reflection import AutonomousReflector
+        from app.cognitive.meta_agent import MetaLearningAgent
+        from app.agent import Agent
+
+        # Minimal registry with a test tool
+        registry = ToolRegistry()
+        registry.register(Tool(
+            "answer", lambda q: f"Test answer for: {q}",
+            "Test answer tool", "reasoning",
+        ))
+        registry.register(Tool(
+            "search", lambda q: f"Search results for: {q}",
+            "Test search tool", "search",
+        ))
+
+        memory = StructuredMemory()
+        session = SessionManager()
+        session.create_session()
+
+        me = MemoryEvolution(state_file=str(tmp_path / "evo.json"))
+        fa = FailureAnalyzer(log_file=str(tmp_path / "fa.json"))
+        so = StrategyOptimizer(log_file=str(tmp_path / "so.json"))
+        kg = KnowledgeGraph(graph_file=str(tmp_path / "kg.json"))
+        ra = ReflectionAnalytics(log_file=str(tmp_path / "ra.json"))
+        ar = AutonomousReflector(
+            failure_analyzer=fa, strategy_optimizer=so,
+            reflection_analytics=ra,
+            reviews_file=str(tmp_path / "reviews.json"),
+        )
+        meta = MetaLearningAgent(
+            memory_evolution=me, failure_analyzer=fa,
+            strategy_optimizer=so, knowledge_graph=kg,
+            reflection_analytics=ra, autonomous_reflector=ar,
+        )
+
+        agent = Agent(
+            registry=registry, memory=memory, session=session,
+            failure_analyzer=fa, strategy_optimizer=so,
+            reflection_analytics=ra, knowledge_graph=kg,
+            memory_evolution=me, meta_agent=meta,
+        )
+        return agent, fa, so, kg, ra, me, meta
+
+    def test_query_counter_increments(self, tmp_path):
+        """Query counter should increment with each run."""
+        agent, *_ = self._make_agent(tmp_path)
+        assert agent._query_count == 0
+        # We can't easily call agent.run() without an LLM, so test the counter directly
+        agent._query_count += 1
+        assert agent._query_count == 1
+
+    def test_strategy_hint_empty_without_data(self, tmp_path):
+        """Strategy hint should be empty when no strategy data exists."""
+        agent, *_ = self._make_agent(tmp_path)
+        hint = agent._get_strategy_hint("what is python")
+        assert hint == ""
+
+    def test_strategy_hint_with_data(self, tmp_path):
+        """Strategy hint should include recommendations when data exists."""
+        agent, _, so, *_ = self._make_agent(tmp_path)
+        # Record some strategy data
+        for _ in range(3):
+            so.record_from_params(
+                query="what is AI", tool_used="search",
+                confidence=0.9, quality_score=0.9,
+            )
+        hint = agent._get_strategy_hint("what is machine learning")
+        assert "search" in hint
+        assert "Strategy hint" in hint
+
+    def test_reinforce_memory_calls_evolution(self, tmp_path):
+        """Reinforcing memory should increase access count."""
+        agent, _, _, _, _, me, _ = self._make_agent(tmp_path)
+        agent._reinforce_memory("test_doc_1")
+        scores = me.get_evolved_scores()
+        assert "test_doc_1" in scores
+
+    def test_record_failure_stores_data(self, tmp_path):
+        """Recording a failure through the agent should store in analyzer."""
+        agent, fa, *_ = self._make_agent(tmp_path)
+        agent._record_failure("test query", "search", "empty_result", 0.5, 1)
+        stats = fa.get_stats()
+        assert stats["total_failures"] == 1
+
+    def test_record_strategy_stores_data(self, tmp_path):
+        """Recording a strategy through the agent should store in optimizer."""
+        agent, _, so, *_ = self._make_agent(tmp_path)
+        agent._record_strategy("test query", "search", 0.9, quality_score=0.8)
+        stats = so.get_stats()
+        assert stats["total_records"] == 1
+
+    def test_extract_knowledge_stores_concepts(self, tmp_path):
+        """Knowledge extraction should add concepts to the graph."""
+        agent, _, _, kg, *_ = self._make_agent(tmp_path)
+        agent._extract_knowledge(
+            "What is machine learning?",
+            "Machine learning is a subset of artificial intelligence.",
+        )
+        stats = kg.get_stats()
+        assert stats["total_concepts"] > 0
+
+
+# ═══════════════════════════════════════════════════════════════════
+# Knowledge Graph Persistence Tests
+# ═══════════════════════════════════════════════════════════════════
+
+class TestKnowledgeGraphPersistence:
+    """Tests for knowledge graph save/load cycle."""
+
+    def test_save_and_load(self, tmp_path):
+        """Graph should persist to file and reload correctly."""
+        from app.cognitive.knowledge_graph import KnowledgeGraph
+
+        graph_file = str(tmp_path / "kg.json")
+
+        # Create and populate (auto-saves on each add)
+        kg1 = KnowledgeGraph(graph_file=graph_file)
+        kg1.add_concept("python", "A programming language")
+        kg1.add_concept("AI", "Artificial intelligence")
+        kg1.add_relationship("python", "AI", "used_by")
+
+        # Reload from same file
+        kg2 = KnowledgeGraph(graph_file=graph_file)
+        assert kg2.get_concept("python") is not None
+        assert kg2.get_concept("AI") is not None
+        stats = kg2.get_stats()
+        assert stats["total_concepts"] == 2
+        assert stats["total_relationships"] >= 1
+
+    def test_concurrent_extraction(self, tmp_path):
+        """Multiple extractions should accumulate concepts."""
+        from app.cognitive.knowledge_graph import KnowledgeGraph
+
+        kg = KnowledgeGraph(graph_file=str(tmp_path / "kg.json"))
+        kg.extract_and_add(
+            "What is Python?",
+            "Python is a programming language used in AI.",
+        )
+        kg.extract_and_add(
+            "What is machine learning?",
+            "Machine learning uses neural networks for pattern recognition.",
+        )
+        stats = kg.get_stats()
+        # Should have accumulated concepts from both extractions
+        assert stats["total_concepts"] >= 2

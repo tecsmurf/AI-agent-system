@@ -1,7 +1,7 @@
 # AI Agent System — Complete Feature List
 
-> Every feature implemented across all 6 phases + Model Orchestration.
-> Last Updated: 2026-07-03
+> Every feature implemented across all 7 phases + Model Orchestration.
+> Last Updated: 2026-08-07
 
 ---
 
@@ -361,16 +361,59 @@
 
 ---
 
-## Planned — Phase 7: Production Runtime & AI Control Center
+## Phase 7 — Voice Agent & Desktop UI
 
-- [ ] AI runtime control center dashboard
-- [ ] Real-time reasoning visualization
-- [ ] Live execution traces & event streams
-- [ ] Memory browser and semantic search UI
-- [ ] Knowledge graph visualization
-- [ ] Runtime API layer (REST, WebSocket, SDK)
-- [ ] Enterprise integrations (GitHub, Jira, Slack, Notion)
-- [ ] Production monitoring (health checks, telemetry)
+### Voice Agent (`app/voice/`)
+- [x] **Voice Agent Commander** — Top-level controller that commands all other agents via natural language
+- [x] **Whisper STT** — Local speech-to-text using OpenAI Whisper (offline, no API costs)
+- [x] **pyttsx3 TTS** — Local text-to-speech using OS-native speech engine (SAPI5 on Windows)
+- [x] **Microphone Listener** — Energy-based voice activity detection (VAD) with configurable sensitivity
+- [x] **Push-to-Talk** — Manual voice capture mode (click mic → speak → release)
+- [x] **Continuous Listening** — Background audio capture with automatic utterance detection
+- [x] **Wake Word** — Optional activation phrase ("hey agent") before capturing commands
+- [x] **Intent Parser** — 40+ regex patterns matching voice commands to agent subsystem actions
+- [x] **Command Router** — Routes parsed intents to Agent Core, Coordinator, Executive, Cognitive, Memory, Config
+- [x] **Sentence Splitting** — Natural speech delivery by splitting long responses at sentence boundaries
+- [x] **Speech Interruption** — Stop current speech and clear queue on new input
+- [x] **Conversation History** — Tracks all voice/text interactions with timestamps and metadata
+
+### Desktop UI (`app/ui/`)
+- [x] **CustomTkinter App** — Modern dark-themed desktop application with glassmorphism design
+- [x] **Sidebar Navigation** — Overview, Cognitive, Metrics, Settings tabs
+- [x] **Chat Interface** — Scrollable message area with ChatBubble widgets
+- [x] **Voice Button** — Animated microphone toggle with pulse effect when recording
+- [x] **Text Input** — Type commands with Enter to send
+- [x] **Status Bar** — Real-time status indicator (idle, listening, processing, speaking)
+- [x] **Cognitive Panel** — Mini health dashboard in sidebar with subsystem status indicators
+- [x] **Metric Cards** — Value + label cards for key metrics
+- [x] **Tool Badges** — Color-coded tool name + confidence display
+- [x] **Background Threading** — All voice/agent operations run in background threads
+- [x] **Event Callbacks** — Voice agent events update UI in real-time
+
+### CLI Voice Commands
+- [x] **`ui` command** — Launch the CustomTkinter desktop app with voice control
+- [x] **`voice` command** — Enable voice mode in the terminal (push-to-talk + text)
+
+### Voice Command Coverage
+- [x] Agent queries (search, calculate, summarize, direct query)
+- [x] Multi-agent delegation (delegate, team)
+- [x] Autonomous workflows (goal, browse, resume)
+- [x] Cognitive management (health, optimize, failures, strategies, graph, report)
+- [x] Memory operations (recall, memory list, knowledge stats)
+- [x] Configuration (persona switch, model switch, list models/personas/providers)
+- [x] System commands (help, metrics, tools, agents, session, exit)
+
+---
+
+## Roadmap — Phase 8: Desktop Automation & Telegram
+
+- [ ] Desktop automation (mouse/keyboard via pyautogui)
+- [ ] Window management & app launching
+- [ ] Email management (IMAP/SMTP)
+- [ ] Scheduled tasks
+- [ ] Telegram bot integration
+- [ ] Remote command execution via Telegram
+- [ ] Voice message transcription from Telegram
 
 ---
 
@@ -378,11 +421,11 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Python files | 91 |
-| Application code | ~10,700 lines |
-| Test code | ~1,600 lines |
-| Test cases | 155 |
-| Phases completed | 6 of 7 |
+| Total Python files | 100+ |
+| Application code | ~12,500 lines |
+| Test code | ~2,000 lines |
+| Test cases | 222+ |
+| Phases completed | 7 of 8 |
 | Model providers | 5 |
 | Model families profiled | 15+ |
 | Embedding providers | 3 |
@@ -395,5 +438,6 @@
 | State machine states | 11 |
 | Memory tiers | 4 |
 | Capability dimensions | 7 |
-| CLI commands | 25+ |
+| CLI commands | 30+ |
 | Event types | 12+ |
+| Voice intents | 40+ |
