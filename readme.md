@@ -736,6 +736,26 @@ flowchart TB
 | `knowledge.py` | `KnowledgeProvider` | External knowledge source integration |
 | `executor.py` | `AsyncExecutor` | Thread-pool based parallel execution |
 
+### Voice Agent & Desktop UI (Phase 7)
+
+**`app/voice/`** — 5 modules forming the voice-controlled assistant layer.
+
+| Module | Class | Responsibility |
+|---|---|---|
+| `listener.py` | `MicrophoneListener` | Mic capture with energy-based VAD; push-to-talk, continuous, wake word modes |
+| `transcriber.py` | `WhisperTranscriber` | Local Whisper STT with lazy model loading and confidence scoring |
+| `speaker.py` | `VoiceSpeaker` | Queue-based pyttsx3 TTS with sentence splitting and interruption |
+| `commander.py` | `VoiceCommander` | Intent parsing (40+ patterns) and routing to all agent subsystems |
+| `agent.py` | `VoiceAgent` | Pipeline coordinator: Mic → STT → Commander → TTS with event callbacks |
+
+**`app/ui/`** — 3 modules providing the desktop application.
+
+| Module | Class | Responsibility |
+|---|---|---|
+| `theme.py` | *(constants)* | Dark theme palette, typography, spacing, status colors |
+| `widgets.py` | `ChatBubble`, `VoiceButton`, `MetricCard`, etc. | 7 reusable CustomTkinter widgets with animations |
+| `app.py` | `AgentDesktopApp` | Main window with sidebar, chat area, voice input, cognitive panel |
+
 ---
 
 ## State Machine
@@ -818,7 +838,7 @@ stateDiagram-v2
 - Retry policies, task queue, prompt versioning, knowledge providers
 - Benchmarking framework, safety system, execution graphs
 
-### Phase 6 — Cognitive Optimization *(current)*
+### Phase 6 — Cognitive Optimization
 - **Memory Evolution** — dynamic importance decay, reinforcement on recall, semantic anchors
 - **Failure Analyzer** — track hallucinations, empty results, low confidence; learn recovery patterns
 - **Strategy Optimizer** — learn best tool/persona/policy per query type from historical outcomes
@@ -826,6 +846,15 @@ stateDiagram-v2
 - **Reflection Analytics** — track reflection quality trends, measure self-evaluation effectiveness
 - **Autonomous Reflector** — self-initiated review cycles with improvement plans
 - **Meta-Learning Agent** — supervisor that orchestrates all cognitive subsystems
+
+### Phase 7 — Voice Agent & Desktop UI *(current)*
+- **Voice Agent Commander** — top-level controller that commands all agents via natural language
+- **Whisper STT** — local speech-to-text (offline, no API costs)
+- **pyttsx3 TTS** — local text-to-speech using OS-native engine
+- **Intent Parser** — 40+ regex patterns mapping spoken commands to subsystem actions
+- **Microphone Listener** — energy-based VAD with push-to-talk, continuous, and wake word modes
+- **CustomTkinter Desktop UI** — dark-themed app with chat, sidebar, cognitive panel, voice button
+- **Event-Driven UI** — voice agent events update the UI in real-time via callbacks
 
 ### Model Orchestration *(cross-cutting)*
 - **Discovery Engine** — auto-detect local Ollama models + probe cloud API availability
@@ -936,6 +965,13 @@ All settings are centralized in `app/config.py`:
 | `model-assign` | Show agent-to-model assignments & fallback chains |
 | `metrics` | Performance metrics |
 | `graph` | Last execution's reasoning graph |
+| `cognitive` | Cognitive health dashboard |
+| `optimize` | Run cognitive optimization cycle |
+| `failures` | Failure analysis summary |
+| `strategies` | Learned strategy performance |
+| `cognitive-report` | Full cognitive optimization report |
+| `ui` | Launch desktop UI with voice control |
+| `voice` | Enable voice mode in terminal |
 
 ---
 
@@ -954,6 +990,10 @@ All settings are centralized in `app/config.py`:
 ❯ model ollama llama3                       # → hot-swap model at runtime
 ❯ knowledge                                 # → memory pipeline stats
 ❯ executive                                 # → orchestrator routing stats
+❯ cognitive                                 # → brain health dashboard
+❯ optimize                                  # → self-improvement cycle
+❯ ui                                        # → launch desktop app with voice
+❯ voice                                     # → enter voice mode (push-to-talk)
 ```
 
 ---
@@ -1058,6 +1098,18 @@ ai-agent-system/
 │   │   ├── knowledge_graph.py    #   Semantic concept graph
 │   │   ├── reflection_analytics.py # Quality trend tracking
 │   │   └── autonomous_reflection.py # Self-initiated review cycles
+│   │
+│   ├── voice/                   # Phase 7: Voice agent
+│   │   ├── listener.py          #   MicrophoneListener (VAD, push-to-talk)
+│   │   ├── transcriber.py       #   WhisperTranscriber (local STT)
+│   │   ├── speaker.py           #   VoiceSpeaker (pyttsx3 TTS)
+│   │   ├── commander.py         #   VoiceCommander (intent parsing, routing)
+│   │   └── agent.py             #   VoiceAgent (pipeline coordinator)
+│   │
+│   ├── ui/                      # Phase 7: Desktop UI
+│   │   ├── theme.py             #   Dark theme constants
+│   │   ├── widgets.py           #   7 custom widgets (ChatBubble, VoiceButton, etc.)
+│   │   └── app.py               #   AgentDesktopApp (CustomTkinter)
 │   │
 │   ├── models/                   # LLM provider integrations
 │   │   ├── model_manager.py      #   ModelManager (provider registry)
