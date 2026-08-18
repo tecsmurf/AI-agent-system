@@ -1,0 +1,1771 @@
+{
+  "nodes": {
+    "hello encountered": {
+      "concept": "hello encountered",
+      "description": "hello",
+      "frequency": 2,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.355923Z",
+      "last_accessed": "2026-08-07T16:36:39.788809Z"
+    },
+    "failed last": {
+      "concept": "failed last",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.356618Z",
+      "last_accessed": "2026-08-07T16:36:39.794042Z"
+    },
+    "error": {
+      "concept": "error",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.357251Z",
+      "last_accessed": "2026-08-07T16:36:39.796686Z"
+    },
+    "module named": {
+      "concept": "module named",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.358078Z",
+      "last_accessed": "2026-08-07T16:36:39.798828Z"
+    },
+    "module": {
+      "concept": "module",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.358823Z",
+      "last_accessed": "2026-08-07T16:36:39.800852Z"
+    },
+    "encountered": {
+      "concept": "encountered",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.359441Z",
+      "last_accessed": "2026-08-07T16:36:39.804833Z"
+    },
+    "hello": {
+      "concept": "hello",
+      "description": "hello",
+      "frequency": 2,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.361000Z",
+      "last_accessed": "2026-08-07T16:36:39.807699Z"
+    },
+    "named": {
+      "concept": "named",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.361752Z",
+      "last_accessed": "2026-08-07T16:36:39.811100Z"
+    },
+    "encountered error": {
+      "concept": "encountered error",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.362559Z",
+      "last_accessed": "2026-08-07T16:36:39.813521Z"
+    },
+    "error generating": {
+      "concept": "error generating",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.363301Z",
+      "last_accessed": "2026-08-07T16:36:39.815983Z"
+    },
+    "last error": {
+      "concept": "last error",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.363872Z",
+      "last_accessed": "2026-08-07T16:36:39.818505Z"
+    },
+    "ollama": {
+      "concept": "ollama",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.364721Z",
+      "last_accessed": "2026-08-07T16:36:39.820766Z"
+    },
+    "generating answer": {
+      "concept": "generating answer",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.365698Z",
+      "last_accessed": "2026-08-07T16:36:39.823395Z"
+    },
+    "answer": {
+      "concept": "answer",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.366517Z",
+      "last_accessed": "2026-08-07T16:36:39.825580Z"
+    },
+    "providers": {
+      "concept": "providers",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.367580Z",
+      "last_accessed": "2026-08-07T16:36:39.827825Z"
+    },
+    "generating": {
+      "concept": "generating",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.368460Z",
+      "last_accessed": "2026-08-07T16:36:39.831033Z"
+    },
+    "failed": {
+      "concept": "failed",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.369462Z",
+      "last_accessed": "2026-08-07T16:36:39.833479Z"
+    },
+    "last": {
+      "concept": "last",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.370478Z",
+      "last_accessed": "2026-08-07T16:36:39.835564Z"
+    },
+    "error module": {
+      "concept": "error module",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.371185Z",
+      "last_accessed": "2026-08-07T16:36:39.837836Z"
+    },
+    "providers failed": {
+      "concept": "providers failed",
+      "description": "hello",
+      "frequency": 3,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:04.372098Z",
+      "last_accessed": "2026-08-07T16:36:39.840070Z"
+    },
+    "voice": {
+      "concept": "voice",
+      "description": "voice",
+      "frequency": 1,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:29.968711Z",
+      "last_accessed": "2026-08-07T16:36:29.968713Z"
+    },
+    "voice encountered": {
+      "concept": "voice encountered",
+      "description": "voice",
+      "frequency": 1,
+      "importance": 0.5,
+      "first_seen": "2026-08-07T16:36:29.974690Z",
+      "last_accessed": "2026-08-07T16:36:29.974692Z"
+    }
+  },
+  "edges": [
+    {
+      "source": "hello encountered",
+      "target": "failed last",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "error",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "module named",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello encountered",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "failed last",
+      "target": "error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "module named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "failed last",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed last",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "module named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "error",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "module named",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module named",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "module",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "module",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "hello",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "encountered",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "hello",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "hello",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.1,
+      "co_occurrences": 2
+    },
+    {
+      "source": "named",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "named",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "encountered error",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error generating",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last error",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "ollama",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating answer",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "answer",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "providers",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "providers",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "providers",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "providers",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "providers",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "generating",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "failed",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "last",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "error module",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.2000000000000002,
+      "co_occurrences": 3
+    },
+    {
+      "source": "voice",
+      "target": "failed last",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "error",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "voice encountered",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "module named",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "failed last",
+      "target": "voice encountered",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "error",
+      "target": "voice encountered",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "module named",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "module",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "encountered",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "named",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "encountered error",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "error generating",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "last error",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "ollama",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "generating answer",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "answer",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "providers",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "generating",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "failed",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "last",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "error module",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    },
+    {
+      "source": "voice encountered",
+      "target": "providers failed",
+      "relationship": "related_to",
+      "weight": 1.0,
+      "co_occurrences": 1
+    }
+  ]
+}

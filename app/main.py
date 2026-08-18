@@ -172,6 +172,11 @@ def show_help():
   [{ACCENT}]cognitive-report[/]           Full cognitive optimization report
   [{ACCENT}]ui[/]                        Launch desktop UI with voice control
   [{ACCENT}]voice[/]                     Enable voice mode in terminal
+  [{ACCENT}]screenshot[/]                Take a screenshot
+  [{ACCENT}]sysinfo[/]                   Show system info (CPU, RAM, battery, disk)
+  [{ACCENT}]launch \u003capp\u003e[/]              Launch an application
+  [{ACCENT}]desktop[/]                   Show desktop automation status
+  [{ACCENT}]telegram[/]                  Start Telegram bot
   [{ACCENT}]clear[/]                     Clear the screen
   [{ACCENT}]help[/]                      Show this help
 
@@ -928,6 +933,96 @@ def main():
                 title=f"[bold {BRAND}]Cognitive Optimization Report[/]",
                 border_style=BRAND, box=box.ROUNDED, padding=(1, 2),
             ))
+            continue
+
+        # ── Phase 8: Desktop Automation commands ────────────────
+        if cmd == "screenshot":
+            try:
+                from app.desktop.screenshot import ScreenCapture
+                sc = ScreenCapture()
+                result = sc.capture_full()
+                if result["success"]:
+                    console.print(f"  [{SUCCESS}]✓ Screenshot saved: {result['path']}[/]")
+                else:
+                    console.print(f"  [{ERROR}]{result.get('error')}[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]Screenshot failed: {e}[/]")
+            continue
+        if cmd == "sysinfo":
+            try:
+                from app.desktop.system_info import SystemMonitor
+                mon = SystemMonitor()
+                info = mon.get_system_info()
+                cpu = mon.get_cpu_usage(interval=0.5)
+                mem = mon.get_memory_usage()
+                disk = mon.get_disk_usage()
+                batt = mon.get_battery()
+                t = Table(title="System Info", box=box.SIMPLE_HEAVY,
+                          title_style=f"bold {BRAND}", header_style=f"bold {ACCENT}", border_style=DIM)
+                t.add_column("Metric", style=f"bold {ACCENT}")
+                t.add_column("Value", style="white")
+                t.add_row("OS", f"{info.get('os', '?')} {info.get('os_release', '')}")
+                t.add_row("Hostname", info.get("hostname", "?"))
+                t.add_row("CPU", f"{cpu.get('percent', '?')}% ({info.get('cpu_cores', '?')} cores)")
+                t.add_row("RAM", f"{mem.get('used_gb', '?')}GB / {mem.get('total_gb', '?')}GB ({mem.get('percent', '?')}%)")
+                t.add_row("Disk", f"{disk.get('used_gb', '?')}GB / {disk.get('total_gb', '?')}GB ({disk.get('percent', '?')}%)")
+                if batt.get("has_battery"):
+                    charging = "⚡ charging" if batt.get("charging") else "🔋 on battery"
+                    t.add_row("Battery", f"{batt.get('percent', '?')}% ({charging})")
+                t.add_row("Uptime", info.get("uptime", "?"))
+                t.add_row("Python", info.get("python_version", "?"))
+                console.print(t)
+            except Exception as e:
+                console.print(f"  [{ERROR}]System info failed: {e}[/]")
+            continue
+        if cmd.startswith("launch "):
+            app_name = cmd[7:].strip()
+            try:
+                from app.desktop.launcher import AppLauncher
+                launcher = AppLauncher()
+                result = launcher.launch(app_name)
+                if result["success"]:
+                    console.print(f"  [{SUCCESS}]✓ Launched {app_name} (PID: {result.get('pid', 'N/A')})[/]")
+                else:
+                    console.print(f"  [{ERROR}]{result.get('error')}[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]Launch failed: {e}[/]")
+            continue
+        if cmd == "desktop":
+            try:
+                from app.desktop.system_info import SystemMonitor
+                from app.desktop.launcher import AppLauncher
+                mon = SystemMonitor()
+                launcher = AppLauncher()
+                console.print(f"  [{ACCENT}]Desktop Automation:[/] [bold {SUCCESS}]enabled[/]")
+                console.print(f"  [{ACCENT}]System Monitor:[/] {'available' if mon.available else 'unavailable (install psutil)'}")
+                console.print(f"  [{ACCENT}]Apps Registered:[/] {launcher.get_status()['total_registered']}")
+                console.print(f"  [{ACCENT}]Apps Available:[/] {launcher.get_status()['available']}")
+                available = launcher.get_available_apps()
+                if available:
+                    console.print(f"  [{DIM}]Installed: {', '.join(available[:10])}{'...' if len(available) > 10 else ''}[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]Desktop status failed: {e}[/]")
+            continue
+        if cmd == "telegram":
+            try:
+                from app.telegram.bot import AgentTelegramBot
+                from app.config import TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS
+                bot = AgentTelegramBot(
+                    token=TELEGRAM_BOT_TOKEN,
+                    allowed_users=TELEGRAM_ALLOWED_USERS,
+                    context=ctx,
+                )
+                if not bot.configured:
+                    console.print(f"  [{ERROR}]Telegram not configured. Set AGENT_TELEGRAM_TOKEN env var.[/]")
+                    continue
+                result = bot.start()
+                if result.get("success"):
+                    console.print(f"  [{SUCCESS}]✓ Telegram bot started! Send /start to your bot.[/]")
+                else:
+                    console.print(f"  [{ERROR}]{result.get('error')}[/]")
+            except Exception as e:
+                console.print(f"  [{ERROR}]Telegram failed: {e}[/]")
             continue
 
         # ── Process query ────────────────────────────────────

@@ -106,6 +106,28 @@ VOICE_WAKE_WORD = "hey agent"
 UI_THEME = "dark"
 UI_WINDOW_SIZE = "1200x800"
 
+# ─── Phase 8: Desktop Automation ──────────────────────────
+DESKTOP_ENABLED = True
+DESKTOP_SAFE_MODE = True         # require confirmation for destructive ops
+ALLOWED_DIRS = [os.path.expanduser("~")]  # file ops allowed directories
+APP_REGISTRY_FILE = os.path.join(DATA_DIR, "app_registry.json")
+SCREENSHOTS_DIR = os.path.join(DATA_DIR, "screenshots")
+os.makedirs(SCREENSHOTS_DIR, exist_ok=True)
+
+# Phase 8: Email
+EMAIL_ENABLED = False            # disabled until credentials set
+EMAIL_IMAP_SERVER = os.getenv("AGENT_IMAP_SERVER", "imap.gmail.com")
+EMAIL_SMTP_SERVER = os.getenv("AGENT_SMTP_SERVER", "smtp.gmail.com")
+EMAIL_SMTP_PORT = int(os.getenv("AGENT_SMTP_PORT", "587"))
+EMAIL_ADDRESS = os.getenv("AGENT_EMAIL", "")
+EMAIL_PASSWORD = os.getenv("AGENT_EMAIL_PASSWORD", "")
+
+# Phase 8: Telegram Bot
+TELEGRAM_ENABLED = False         # disabled until token set
+TELEGRAM_BOT_TOKEN = os.getenv("AGENT_TELEGRAM_TOKEN", "")
+TELEGRAM_ALLOWED_USERS = []      # whitelist of Telegram user IDs
+TELEGRAM_SEND_STARTUP = True
+
 # ─── Logging Settings ──────────────────────────────────────────────
 LOG_FILE = os.path.join(LOG_DIR, "agent.log")
 LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s"

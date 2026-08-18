@@ -4,16 +4,16 @@
 
 ### Autonomous Modular AI Agent Framework
 
-*Intelligent Model Orchestration · Multi-Agent Coordination · Autonomous Workflows · Voice-Controlled Assistant · Cognitive Meta-Learning*
+*Intelligent Model Orchestration · Multi-Agent Coordination · Desktop Automation · Voice Assistant · Telegram Bot · Cognitive Meta-Learning*
 
 [![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](#technologies)
-[![Tests](https://img.shields.io/badge/tests-222%20passing-22c55e?style=flat-square)](#running-tests)
-[![Lines of Code](https://img.shields.io/badge/lines-14%2C500%2B-8b5cf6?style=flat-square)](#project-metrics)
-[![Phase](https://img.shields.io/badge/phase-7%20of%208-f59e0b?style=flat-square)](#roadmap)
+[![Tests](https://img.shields.io/badge/tests-280%20passing-22c55e?style=flat-square)](#running-tests)
+[![Lines of Code](https://img.shields.io/badge/lines-17%2C000%2B-8b5cf6?style=flat-square)](#project-metrics)
+[![Phase](https://img.shields.io/badge/phase-8%20of%208-22c55e?style=flat-square)](#roadmap)
 
 ---
 
-A production-grade agentic AI runtime built from scratch — not a chatbot, not an API wrapper, but a **reusable AI systems runtime** that reasons, plans, executes, validates, self-corrects, remembers, coordinates specialized agents, orchestrates across multiple models, learns from failures, and takes voice commands.
+A production-grade agentic AI runtime built from scratch — not a chatbot, not an API wrapper, but a **reusable AI systems runtime** that reasons, plans, executes, validates, self-corrects, remembers, coordinates specialized agents, orchestrates across multiple models, learns from failures, controls your desktop, and accepts voice/Telegram commands.
 
 </div>
 
@@ -54,18 +54,20 @@ A production-grade agentic AI runtime built from scratch — not a chatbot, not 
 
 | Metric | Value |
 |---|---|
-| **Python source files** | 100+ |
-| **Application code** | ~12,500 lines |
-| **Test code** | ~2,000 lines |
-| **Test cases** | 222+ (all passing) |
+| **Python source files** | 115+ |
+| **Application code** | ~15,000 lines |
+| **Test code** | ~2,500 lines |
+| **Test cases** | 280+ (all passing) |
 | **Specialist agents** | 4 (Researcher, Coder, Critic, Analyst) |
 | **LLM providers** | 5 (Ollama, OpenAI, Groq, Anthropic, HuggingFace) |
 | **Model families profiled** | 15+ |
 | **Embedding providers** | 3 (Ollama, OpenAI, TF-IDF fallback) |
 | **Agent states** | 11 (finite state machine) |
 | **Cognitive subsystems** | 7 (Phase 6) |
-| **Voice intents** | 40+ (Phase 7) |
-| **Phases completed** | 7 of 8 |
+| **Voice + desktop intents** | 70+ (Phase 7 + 8) |
+| **Desktop apps registered** | 17+ (Phase 8) |
+| **Telegram commands** | 15+ (Phase 8) |
+| **Phases completed** | 8 of 8 ✅ |
 
 ---
 
@@ -972,6 +974,11 @@ All settings are centralized in `app/config.py`:
 | `cognitive-report` | Full cognitive optimization report |
 | `ui` | Launch desktop UI with voice control |
 | `voice` | Enable voice mode in terminal |
+| `screenshot` | Take a screenshot |
+| `sysinfo` | Show system info (CPU, RAM, battery, disk) |
+| `launch <app>` | Launch an application (e.g., `launch chrome`) |
+| `desktop` | Show desktop automation status |
+| `telegram` | Start Telegram bot |
 
 ---
 
@@ -994,6 +1001,11 @@ All settings are centralized in `app/config.py`:
 ❯ optimize                                  # → self-improvement cycle
 ❯ ui                                        # → launch desktop app with voice
 ❯ voice                                     # → enter voice mode (push-to-talk)
+❯ open chrome                               # → launch Chrome browser
+❯ screenshot                                # → take a full-screen screenshot
+❯ sysinfo                                   # → CPU, RAM, disk, battery status
+❯ telegram                                  # → start Telegram bot
+❯ battery                                   # → check battery level
 ```
 
 ---
@@ -1015,6 +1027,8 @@ python -m pytest tests/test_phase4_agents.py -v       # Multi-agent system
 python -m pytest tests/test_phase5_workflow.py -v     # Workflow engine
 python -m pytest tests/test_model_orchestration.py -v # Model orchestration
 python -m pytest tests/test_phase6_cognitive.py -v    # Cognitive optimization
+python -m pytest tests/test_phase8_desktop.py -v     # Desktop automation
+python -m pytest tests/test_phase8_telegram.py -v    # Telegram bot
 ```
 
 ---
@@ -1030,8 +1044,13 @@ python -m pytest tests/test_phase6_cognitive.py -v    # Cognitive optimization
 | **Playwright** | Browser automation (optional, fallback to `requests`) |
 | **ChromaDB** | Production vector store (optional, fallback to JSON) |
 | **Google Drive API** | Cloud memory sync (optional, fallback to local filesystem) |
-| **pytest** | Test framework (155 cases, 10 test files) |
+| **pytest** | Test framework (280 cases, 12 test files) |
 | **python-dateutil** | Timezone-aware datetime handling |
+| **pyautogui** | Desktop mouse/keyboard automation |
+| **pygetwindow** | Window management |
+| **psutil** | System resource monitoring |
+| **pyperclip** | Clipboard access |
+| **python-telegram-bot** | Telegram bot integration |
 
 ---
 
@@ -1110,6 +1129,20 @@ ai-agent-system/
 │   │   ├── theme.py             #   Dark theme constants
 │   │   ├── widgets.py           #   7 custom widgets (ChatBubble, VoiceButton, etc.)
 │   │   └── app.py               #   AgentDesktopApp (CustomTkinter)
+│   │
+│   ├── desktop/                 # Phase 8: Desktop automation
+│   │   ├── automation.py        #   DesktopAutomation (mouse/keyboard)
+│   │   ├── windows.py           #   WindowManager (focus, minimize, resize)
+│   │   ├── launcher.py          #   AppLauncher (17+ built-in apps)
+│   │   ├── email_agent.py       #   EmailAgent (IMAP/SMTP)
+│   │   ├── file_ops.py          #   FileOperations (list, search, organize)
+│   │   ├── screenshot.py        #   ScreenCapture (full/region/window)
+│   │   ├── system_info.py       #   SystemMonitor (CPU, RAM, battery, disk)
+│   │   └── clipboard.py         #   ClipboardManager (get/set/history)
+│   │
+│   ├── telegram/                # Phase 8: Telegram bot
+│   │   ├── bot.py               #   AgentTelegramBot (15+ commands)
+│   │   └── voice_handler.py     #   TelegramVoiceHandler (OGG→WAV→Whisper)
 │   │
 │   ├── models/                   # LLM provider integrations
 │   │   ├── model_manager.py      #   ModelManager (provider registry)
@@ -1221,7 +1254,8 @@ ai-agent-system/
 - [x] **Phase 5** — Autonomous Execution (workflow engine, browser agent, executive orchestrator)
 - [x] **Model Orchestration** — Intelligent hybrid model routing (discovery, capability scoring, hardware, fallback)
 - [x] **Phase 6** — Cognitive Optimization (failure learning, knowledge graphs, meta-agent, self-improvement)
-- [ ] **Phase 7** — Production Runtime & AI Control Center (dashboard, API, enterprise integrations)
+- [x] **Phase 7** — Voice Agent & Desktop UI (Whisper STT, pyttsx3 TTS, CustomTkinter dashboard, voice commander)
+- [x] **Phase 8** — Desktop Automation & Telegram Bot (app launching, window management, screenshots, email, clipboard, system monitoring, remote Telegram control)
 
 ---
 

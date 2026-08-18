@@ -1,0 +1,35 @@
+[
+  {
+    "query": "hello",
+    "query_type": "general",
+    "tool_used": "answer",
+    "persona": "default",
+    "policy": "balanced",
+    "confidence": 0.3,
+    "quality_score": 0.5,
+    "success": true,
+    "timestamp": "2026-08-07T16:36:04.354815Z"
+  },
+  {
+    "query": "voice",
+    "query_type": "general",
+    "tool_used": "answer",
+    "persona": "default",
+    "policy": "balanced",
+    "confidence": 0.3,
+    "quality_score": 0.5,
+    "success": true,
+    "timestamp": "2026-08-07T16:36:29.967818Z"
+  },
+  {
+    "query": "hello",
+    "query_type": "general",
+    "tool_used": "answer",
+    "persona": "default",
+    "policy": "balanced",
+    "confidence": 0.3,
+    "quality_score": 0.5,
+    "success": true,
+    "timestamp": "2026-08-07T16:36:39.787299Z"
+  }
+]

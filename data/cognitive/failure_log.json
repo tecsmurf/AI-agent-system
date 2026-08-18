@@ -1,0 +1,35 @@
+[
+  {
+    "query": "hello",
+    "tool_used": "answer",
+    "error_type": "validation_fail",
+    "confidence": 0.3,
+    "retry_count": 1,
+    "recovery_action": "unresolved",
+    "recovered": false,
+    "timestamp": "2026-08-07T16:36:04.348010Z",
+    "metadata": {}
+  },
+  {
+    "query": "voice",
+    "tool_used": "answer",
+    "error_type": "validation_fail",
+    "confidence": 0.3,
+    "retry_count": 1,
+    "recovery_action": "unresolved",
+    "recovered": false,
+    "timestamp": "2026-08-07T16:36:29.963691Z",
+    "metadata": {}
+  },
+  {
+    "query": "hello",
+    "tool_used": "answer",
+    "error_type": "validation_fail",
+    "confidence": 0.3,
+    "retry_count": 1,
+    "recovery_action": "unresolved",
+    "recovered": false,
+    "timestamp": "2026-08-07T16:36:39.781592Z",
+    "metadata": {}
+  }
+]

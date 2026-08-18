@@ -60,7 +60,7 @@ INTENT_PATTERNS = [
     # Workflow / Autonomous
     (r"^(?:goal|workflow|start a? ?workflow|autonomous)\s+(.+)", "goal", "executive.workflow"),
     (r"^(?:browse|open|visit|navigate)\s+(https?://\S+)", "browse", "executive.browse"),
-    (r"^(?:browse|open|visit|navigate)\s+(.+)", "browse", "executive.browse"),
+    (r"^(?:browse|visit|navigate)\s+(.+)", "browse", "executive.browse"),
     (r"^(?:resume workflow|continue workflow)\s*(.*)$", "resume_workflow", "executive.resume"),
     (r"^(?:workflows|show workflows)\b", "list_workflows", "executive.list"),
 
@@ -96,6 +96,54 @@ INTENT_PATTERNS = [
     (r"^(?:search|search for|look up|find)\s+(.+)", "search", "agent.search"),
     (r"^(?:calculate|compute|math)\s+(.+)", "calculate", "agent.calculate"),
     (r"^(?:summarize|summary of)\s+(.+)", "summarize", "agent.summarize"),
+
+    # ── Phase 8: Desktop Automation ──────────────────────────
+    # App launching
+    (r"^(?:open|launch|start|run)\s+(.+)", "launch_app", "desktop.launch"),
+    (r"^(?:close app|kill app|kill|quit app)\s+(.+)", "close_app", "desktop.close"),
+
+    # Mouse/keyboard
+    (r"^(?:click at|click on|click)\s+(\d+)\s*[,x ]\s*(\d+)", "click", "desktop.click"),
+    (r"^(?:type|write|type text)\s+(.+)", "type_text", "desktop.type"),
+    (r"^(?:hotkey|press|key)\s+(.+)", "hotkey", "desktop.hotkey"),
+    (r"^scroll\s+(up|down)\s*(\d*)", "scroll", "desktop.scroll"),
+
+    # Window management
+    (r"^(?:windows|list windows|show windows|open windows)\b", "list_windows", "desktop.windows"),
+    (r"^(?:focus|switch to|go to window|activate)\s+(.+)", "focus_window", "desktop.focus"),
+    (r"^(?:minimize|min)\s+(.+)", "minimize_win", "desktop.minimize"),
+    (r"^(?:maximize|max)\s+(.+)", "maximize_win", "desktop.maximize"),
+    (r"^(?:close window)\s+(.+)", "close_window", "desktop.close_window"),
+
+    # Screenshot
+    (r"^(?:screenshot|screen capture|capture screen|take screenshot)\b", "screenshot", "desktop.screenshot"),
+    (r"^(?:describe screen|what's on screen)\b", "describe_screen", "desktop.describe_screen"),
+
+    # File operations
+    (r"^(?:list files|files|ls|dir)\s+(.+)", "list_files", "desktop.files"),
+    (r"^(?:find files?|search files?)\s+(.+)", "search_files", "desktop.search_files"),
+    (r"^(?:file info|info)\s+(.+)", "file_info", "desktop.file_info"),
+    (r"^(?:read file|cat|show file)\s+(.+)", "read_file", "desktop.read_file"),
+    (r"^(?:organize|sort files)\s+(.+)", "organize_files", "desktop.organize"),
+
+    # System info
+    (r"^(?:battery|power|charge)\b", "battery", "desktop.battery"),
+    (r"^(?:cpu|processor|cpu usage)\b", "cpu", "desktop.cpu"),
+    (r"^(?:ram|memory usage|free memory)\b", "ram", "desktop.ram"),
+    (r"^(?:disk|storage|disk space|space)\b", "disk", "desktop.disk"),
+    (r"^(?:system info|system status|sysinfo)\b", "system_info", "desktop.system"),
+    (r"^(?:processes|running|what's running|top)\b", "processes", "desktop.processes"),
+    (r"^(?:network|ip address|internet)\b", "network", "desktop.network"),
+
+    # Email
+    (r"^(?:check email|emails|inbox|mail|check mail)\b", "check_email", "desktop.email"),
+    (r"^(?:read email|open email)\s*(.*)$", "read_email", "desktop.read_email"),
+    (r"^(?:send email|compose|email to)\s*(.*)$", "send_email", "desktop.send_email"),
+    (r"^(?:unread|how many emails?|unread emails?)\b", "unread_count", "desktop.unread"),
+
+    # Clipboard
+    (r"^(?:clipboard|paste|what's copied|show clipboard)\b", "clipboard", "desktop.clipboard"),
+    (r"^(?:copy to clipboard|copy this)\s+(.+)", "set_clipboard", "desktop.set_clipboard"),
 ]
 
 
@@ -249,6 +297,39 @@ class VoiceCommander:
             "config.list_models": self._handle_list_models,
             "config.assignments": self._handle_assignments,
             "config.list_providers": self._handle_list_providers,
+
+            # Desktop (Phase 8)
+            "desktop.launch": self._handle_launch_app,
+            "desktop.close": self._handle_close_app,
+            "desktop.click": self._handle_click,
+            "desktop.type": self._handle_type_text,
+            "desktop.hotkey": self._handle_hotkey,
+            "desktop.scroll": self._handle_scroll,
+            "desktop.windows": self._handle_list_windows,
+            "desktop.focus": self._handle_focus_window,
+            "desktop.minimize": self._handle_minimize_window,
+            "desktop.maximize": self._handle_maximize_window,
+            "desktop.close_window": self._handle_close_window,
+            "desktop.screenshot": self._handle_screenshot,
+            "desktop.describe_screen": self._handle_describe_screen,
+            "desktop.files": self._handle_list_files,
+            "desktop.search_files": self._handle_search_files,
+            "desktop.file_info": self._handle_file_info,
+            "desktop.read_file": self._handle_read_file,
+            "desktop.organize": self._handle_organize_files,
+            "desktop.battery": self._handle_battery,
+            "desktop.cpu": self._handle_cpu,
+            "desktop.ram": self._handle_ram,
+            "desktop.disk": self._handle_disk,
+            "desktop.system": self._handle_system_info,
+            "desktop.processes": self._handle_processes,
+            "desktop.network": self._handle_network,
+            "desktop.email": self._handle_check_email,
+            "desktop.read_email": self._handle_read_email,
+            "desktop.send_email": self._handle_send_email,
+            "desktop.unread": self._handle_unread_count,
+            "desktop.clipboard": self._handle_clipboard_get,
+            "desktop.set_clipboard": self._handle_clipboard_set,
         }
         return handlers.get(action)
 
@@ -673,3 +754,307 @@ class VoiceCommander:
             "success_rate": success / total if total else 0,
             "intent_distribution": intents,
         }
+
+    # ─── Desktop Handlers (Phase 8) ─────────────────────────────
+
+    def _get_launcher(self):
+        if not hasattr(self, '_launcher'):
+            from app.desktop.launcher import AppLauncher
+            from app.config import DATA_DIR
+            import os
+            self._launcher = AppLauncher(
+                registry_file=os.path.join(DATA_DIR, "app_registry.json")
+            )
+        return self._launcher
+
+    def _get_window_mgr(self):
+        if not hasattr(self, '_window_mgr'):
+            from app.desktop.windows import WindowManager
+            self._window_mgr = WindowManager()
+        return self._window_mgr
+
+    def _get_automation(self):
+        if not hasattr(self, '_automation'):
+            from app.desktop.automation import DesktopAutomation
+            self._automation = DesktopAutomation()
+        return self._automation
+
+    def _get_file_ops(self):
+        if not hasattr(self, '_file_ops'):
+            from app.desktop.file_ops import FileOperations
+            self._file_ops = FileOperations()
+        return self._file_ops
+
+    def _get_system_mon(self):
+        if not hasattr(self, '_system_mon'):
+            from app.desktop.system_info import SystemMonitor
+            self._system_mon = SystemMonitor()
+        return self._system_mon
+
+    def _get_screenshot(self):
+        if not hasattr(self, '_screenshot'):
+            from app.desktop.screenshot import ScreenCapture
+            self._screenshot = ScreenCapture()
+        return self._screenshot
+
+    def _get_clipboard(self):
+        if not hasattr(self, '_clipboard_mgr'):
+            from app.desktop.clipboard import ClipboardManager
+            self._clipboard_mgr = ClipboardManager()
+        return self._clipboard_mgr
+
+    def _get_email_agent(self):
+        if not hasattr(self, '_email_agent'):
+            from app.desktop.email_agent import EmailAgent
+            self._email_agent = EmailAgent()
+        return self._email_agent
+
+    def _handle_launch_app(self, intent):
+        result = self._get_launcher().launch(intent.query)
+        if result["success"]:
+            return {
+                "response": f"Launched {intent.query} (PID: {result.get('pid', 'N/A')})",
+                "speak_text": f"Opening {intent.query}.",
+            }
+        return {
+            "response": result.get("error", "Failed to launch"),
+            "speak_text": f"Could not open {intent.query}.",
+        }
+
+    def _handle_close_app(self, intent):
+        result = self._get_launcher().kill(intent.query)
+        if result["success"]:
+            killed = result.get("killed", [])
+            return {
+                "response": f"Killed {len(killed)} process(es) matching '{intent.query}'",
+                "speak_text": f"Closed {intent.query}.",
+            }
+        return {"response": result.get("error"), "speak_text": f"Could not close {intent.query}."}
+
+    def _handle_click(self, intent):
+        try:
+            parts = intent.query.split()
+            x, y = int(parts[0]), int(parts[1]) if len(parts) > 1 else (0, 0)
+        except (ValueError, IndexError):
+            x, y = None, None
+        result = self._get_automation().click(x, y)
+        return {"response": f"Clicked at ({x}, {y})", "speak_text": "Clicked."}
+
+    def _handle_type_text(self, intent):
+        self._get_automation().type_text(intent.query)
+        return {"response": f"Typed: {intent.query}", "speak_text": "Typed the text."}
+
+    def _handle_hotkey(self, intent):
+        keys = [k.strip() for k in intent.query.replace('+', ' ').split()]
+        self._get_automation().hotkey(*keys)
+        return {"response": f"Pressed: {'+'.join(keys)}", "speak_text": f"Pressed {' '.join(keys)}."}
+
+    def _handle_scroll(self, intent):
+        direction = "down"
+        clicks = 3
+        if intent.params.get("direction"):
+            direction = intent.params["direction"]
+        self._get_automation().scroll(clicks, direction)
+        return {"response": f"Scrolled {direction}", "speak_text": f"Scrolled {direction}."}
+
+    def _handle_list_windows(self, intent):
+        result = self._get_window_mgr().list_windows()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Window manager unavailable."}
+        wins = result["windows"]
+        lines = [f"  • {w['title']}" + (" (active)" if w.get('active') else "") for w in wins[:15]]
+        text = f"Open windows ({result['count']}):\n" + "\n".join(lines)
+        speak = f"There are {result['count']} windows open."
+        return {"response": text, "speak_text": speak}
+
+    def _handle_focus_window(self, intent):
+        result = self._get_window_mgr().focus_window(intent.query)
+        if result["success"]:
+            return {"response": f"Focused: {result['window']}", "speak_text": f"Switched to {intent.query}."}
+        return {"response": result.get("error"), "speak_text": f"Could not find window {intent.query}."}
+
+    def _handle_minimize_window(self, intent):
+        result = self._get_window_mgr().minimize_window(intent.query)
+        if result["success"]:
+            return {"response": f"Minimized: {result['window']}", "speak_text": f"Minimized {intent.query}."}
+        return {"response": result.get("error"), "speak_text": f"Could not minimize {intent.query}."}
+
+    def _handle_maximize_window(self, intent):
+        result = self._get_window_mgr().maximize_window(intent.query)
+        if result["success"]:
+            return {"response": f"Maximized: {result['window']}", "speak_text": f"Maximized {intent.query}."}
+        return {"response": result.get("error"), "speak_text": f"Could not maximize {intent.query}."}
+
+    def _handle_close_window(self, intent):
+        result = self._get_window_mgr().close_window(intent.query)
+        if result["success"]:
+            return {"response": f"Closed window: {result['window']}", "speak_text": f"Closed {intent.query}."}
+        return {"response": result.get("error"), "speak_text": f"Could not close window {intent.query}."}
+
+    def _handle_screenshot(self, intent):
+        result = self._get_screenshot().capture_full()
+        if result["success"]:
+            return {
+                "response": f"Screenshot saved: {result['path']}",
+                "speak_text": "Screenshot taken.",
+                "screenshot_path": result["path"],
+            }
+        return {"response": result.get("error"), "speak_text": "Could not take screenshot."}
+
+    def _handle_describe_screen(self, intent):
+        result = self._get_screenshot().describe_screen()
+        return {"response": result.get("description", "N/A"), "speak_text": "Screen captured."}
+
+    def _handle_list_files(self, intent):
+        result = self._get_file_ops().list_dir(intent.query or ".")
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Could not list files."}
+        entries = result["entries"]
+        lines = []
+        for e in entries[:20]:
+            icon = "📁" if e["type"] == "directory" else "📄"
+            size = f" ({FileOperations._human_size(e['size'])})" if e.get("size") else ""
+            lines.append(f"  {icon} {e['name']}{size}")
+        text = f"Files in {result['path']} ({result['count']} items):\n" + "\n".join(lines)
+        return {"response": text, "speak_text": f"Found {result['count']} items."}
+
+    def _handle_search_files(self, intent):
+        parts = intent.query.split(" in ", 1)
+        pattern = parts[0].strip()
+        root = parts[1].strip() if len(parts) > 1 else "."
+        result = self._get_file_ops().search_files(pattern, root)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Search failed."}
+        matches = result["matches"]
+        lines = [f"  📄 {m['name']} ({m['path']})" for m in matches[:10]]
+        text = f"Found {result['count']} files matching '{pattern}':\n" + "\n".join(lines)
+        return {"response": text, "speak_text": f"Found {result['count']} matching files."}
+
+    def _handle_file_info(self, intent):
+        result = self._get_file_ops().get_file_info(intent.query)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "File not found."}
+        text = (f"Name: {result['name']}\nSize: {result['size_human']}\n"
+                f"Type: {result['type']}\nModified: {result['modified']}")
+        return {"response": text, "speak_text": f"{result['name']} is {result['size_human']}."}
+
+    def _handle_read_file(self, intent):
+        result = self._get_file_ops().read_file(intent.query)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Could not read file."}
+        content = result["content"][:2000]
+        trunc = " (truncated)" if result.get("truncated") else ""
+        return {"response": f"Contents of {intent.query}{trunc}:\n\n{content}",
+                "speak_text": f"Read {result['size']} bytes from file."}
+
+    def _handle_organize_files(self, intent):
+        result = self._get_file_ops().organize_by_type(intent.query)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Organization failed."}
+        cats = result.get("categories", {})
+        lines = [f"  {k}: {v} files" for k, v in cats.items()]
+        text = f"Organized {result['total_moved']} files:\n" + "\n".join(lines)
+        return {"response": text, "speak_text": f"Organized {result['total_moved']} files."}
+
+    def _handle_battery(self, intent):
+        result = self._get_system_mon().get_battery()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read battery."}
+        if not result.get("has_battery"):
+            return {"response": "No battery detected (desktop PC).", "speak_text": "No battery detected."}
+        pct = result["percent"]
+        charging = "charging" if result["charging"] else "on battery"
+        return {"response": f"Battery: {pct}% ({charging}), {result.get('time_remaining', 'N/A')} remaining",
+                "speak_text": f"Battery is at {pct} percent, {charging}."}
+
+    def _handle_cpu(self, intent):
+        result = self._get_system_mon().get_cpu_usage(interval=0.5)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read CPU."}
+        return {"response": f"CPU: {result['percent']}% ({result['cores']} cores, {result.get('frequency_mhz', '?')} MHz)",
+                "speak_text": f"CPU usage is {result['percent']} percent."}
+
+    def _handle_ram(self, intent):
+        result = self._get_system_mon().get_memory_usage()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read memory."}
+        return {"response": f"RAM: {result['used_gb']}GB / {result['total_gb']}GB ({result['percent']}%)",
+                "speak_text": f"RAM usage is {result['percent']} percent. {result['available_gb']} gigabytes available."}
+
+    def _handle_disk(self, intent):
+        result = self._get_system_mon().get_disk_usage()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read disk."}
+        return {"response": f"Disk: {result['used_gb']}GB / {result['total_gb']}GB ({result['percent']}% used), {result['free_gb']}GB free",
+                "speak_text": f"Disk is {result['percent']} percent full. {result['free_gb']} gigabytes free."}
+
+    def _handle_system_info(self, intent):
+        result = self._get_system_mon().get_system_info()
+        lines = [f"  {k}: {v}" for k, v in result.items() if k != "success"]
+        return {"response": "System Info:\n" + "\n".join(lines),
+                "speak_text": f"Running {result.get('os', 'unknown')} with {result.get('cpu_cores', '?')} cores and {result.get('ram_total_gb', '?')} GB RAM."}
+
+    def _handle_processes(self, intent):
+        result = self._get_system_mon().get_running_processes()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read processes."}
+        lines = [f"  {p['name']}: CPU {p['cpu']}%, MEM {p['memory']}%" for p in result["top"]]
+        text = f"Top processes ({result['total_processes']} total):\n" + "\n".join(lines)
+        return {"response": text, "speak_text": f"{result['total_processes']} processes running."}
+
+    def _handle_network(self, intent):
+        result = self._get_system_mon().get_network()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Cannot read network."}
+        return {"response": f"Network: {result['hostname']} ({result['ip_address']})\n  Sent: {result['bytes_sent_mb']}MB, Received: {result['bytes_recv_mb']}MB",
+                "speak_text": f"IP address is {result['ip_address']}."}
+
+    def _handle_check_email(self, intent):
+        agent = self._get_email_agent()
+        if not agent.configured:
+            return {"response": "Email not configured. Set AGENT_EMAIL and AGENT_EMAIL_PASSWORD env vars.",
+                    "speak_text": "Email is not configured."}
+        result = agent.get_inbox(5)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Could not check email."}
+        lines = [f"  📧 {m['from']}: {m['subject']}" for m in result["messages"]]
+        text = f"Inbox ({result['count']} recent):\n" + "\n".join(lines)
+        return {"response": text, "speak_text": f"You have {result['count']} recent emails."}
+
+    def _handle_read_email(self, intent):
+        agent = self._get_email_agent()
+        result = agent.read_email(intent.query)
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Could not read email."}
+        text = f"From: {result['from']}\nSubject: {result['subject']}\nDate: {result['date']}\n\n{result['body'][:1000]}"
+        return {"response": text, "speak_text": f"Email from {result['from']} about {result['subject']}."}
+
+    def _handle_send_email(self, intent):
+        return {"response": "Email sending requires structured input (to, subject, body). Use the desktop UI or Telegram for sending emails.",
+                "speak_text": "Email sending requires more details. Use the desktop UI."}
+
+    def _handle_unread_count(self, intent):
+        agent = self._get_email_agent()
+        if not agent.configured:
+            return {"response": "Email not configured.", "speak_text": "Email is not configured."}
+        result = agent.count_unread()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Could not check unread."}
+        n = result["unread"]
+        return {"response": f"Unread emails: {n}", "speak_text": f"You have {n} unread emails."}
+
+    def _handle_clipboard_get(self, intent):
+        result = self._get_clipboard().get_text()
+        if not result["success"]:
+            return {"response": result.get("error"), "speak_text": "Clipboard unavailable."}
+        text = result.get("text", "")
+        preview = text[:500] if text else "(empty)"
+        return {"response": f"Clipboard ({result['length']} chars):\n{preview}",
+                "speak_text": f"Clipboard has {result['length']} characters."}
+
+    def _handle_clipboard_set(self, intent):
+        result = self._get_clipboard().set_text(intent.query)
+        if result["success"]:
+            return {"response": f"Copied to clipboard ({result['length']} chars)",
+                    "speak_text": "Copied to clipboard."}
+        return {"response": result.get("error"), "speak_text": "Could not set clipboard."}
