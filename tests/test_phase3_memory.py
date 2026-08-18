@@ -181,7 +181,7 @@ class TestMemoryCompressor:
         assert len(groups["ML"]) == 2
 
     def test_apply_decay(self):
-        comp = MemoryCompressor(decay_rate=0.1)
+        comp = MemoryCompressor(decay_rate=0.01)
         docs = [
             {"importance": 0.9, "timestamp": "2026-01-01T00:00:00+00:00"},
             {"importance": 0.9, "timestamp": "2026-05-25T00:00:00+00:00"},
@@ -199,3 +199,115 @@ class TestMemoryCompressor:
         assert doc.title == "Compressed Knowledge: ML"
         assert len(doc.related_ids) == 3
         assert doc.metadata.memory_type == "semantic"
+
+    # ── Decay Regression Tests ──────────────────────────────────
+
+    def test_decay_preserves_ordering_with_same_importance(self):
+        """Two docs with same importance but different ages must stay ordered."""
+        comp = MemoryCompressor(decay_rate=0.1)
+        docs = [
+            {"importance": 0.9, "timestamp": "2025-01-01T00:00:00+00:00"},  # very old
+            {"importance": 0.9, "timestamp": "2026-08-01T00:00:00+00:00"},  # recent
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] < decayed[1]["importance"]
+        assert decayed[0]["importance"] > 0  # never zero
+        assert decayed[1]["importance"] > 0
+
+    def test_decay_preserves_ordering_with_different_importance(self):
+        """Higher initial importance should remain higher if same age."""
+        comp = MemoryCompressor(decay_rate=0.05)
+        docs = [
+            {"importance": 0.9, "timestamp": "2026-06-01T00:00:00+00:00"},
+            {"importance": 0.3, "timestamp": "2026-06-01T00:00:00+00:00"},
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] > decayed[1]["importance"]
+
+    def test_decay_floor_prevents_zero(self):
+        """Even extremely old documents should not decay to absolute zero."""
+        comp = MemoryCompressor(decay_rate=0.5, importance_floor=1e-9)
+        docs = [
+            {"importance": 0.9, "timestamp": "2020-01-01T00:00:00+00:00"},  # 6+ years old
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] >= 1e-9
+        assert decayed[0]["importance"] > 0
+
+    def test_decay_floor_still_allows_ordering(self):
+        """Even near the floor, relative ordering is maintained."""
+        comp = MemoryCompressor(decay_rate=0.01)
+        docs = [
+            {"importance": 0.5, "timestamp": "2024-01-01T00:00:00+00:00"},
+            {"importance": 0.5, "timestamp": "2025-01-01T00:00:00+00:00"},
+        ]
+        decayed = comp.apply_decay(docs)
+        # Older doc should have strictly lower importance
+        assert decayed[0]["importance"] < decayed[1]["importance"]
+
+    def test_decay_recent_document_barely_changes(self):
+        """A document from today should barely decay."""
+        from datetime import datetime, timezone
+        comp = MemoryCompressor(decay_rate=0.05)
+        now_str = datetime.now(timezone.utc).isoformat()
+        docs = [{"importance": 0.8, "timestamp": now_str}]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] >= 0.79  # within ~1% of original
+
+    def test_decay_repeated_application_converges(self):
+        """Applying decay twice should further reduce but never invert ordering."""
+        comp = MemoryCompressor(decay_rate=0.05)
+        docs = [
+            {"importance": 0.9, "timestamp": "2026-01-01T00:00:00+00:00"},
+            {"importance": 0.9, "timestamp": "2026-06-01T00:00:00+00:00"},
+        ]
+        decayed_1 = comp.apply_decay(docs)
+        assert decayed_1[0]["importance"] < decayed_1[1]["importance"]
+        # Apply again
+        decayed_2 = comp.apply_decay(decayed_1)
+        assert decayed_2[0]["importance"] < decayed_2[1]["importance"]
+        # Values should decrease on second pass
+        assert decayed_2[0]["importance"] <= decayed_1[0]["importance"]
+
+    def test_decay_linear_model(self):
+        """Linear decay model should still work (backward compat)."""
+        comp = MemoryCompressor(decay_rate=0.001, decay_model="linear")
+        docs = [
+            {"importance": 0.9, "timestamp": "2026-07-01T00:00:00+00:00"},
+            {"importance": 0.9, "timestamp": "2026-08-01T00:00:00+00:00"},
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] < decayed[1]["importance"]
+
+    def test_decay_logarithmic_model(self):
+        """Logarithmic decay model preserves ordering."""
+        comp = MemoryCompressor(decay_rate=0.1, decay_model="logarithmic")
+        docs = [
+            {"importance": 0.9, "timestamp": "2026-01-01T00:00:00+00:00"},
+            {"importance": 0.9, "timestamp": "2026-07-01T00:00:00+00:00"},
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] < decayed[1]["importance"]
+
+    def test_decay_invalid_timestamp_skipped(self):
+        """Documents with invalid timestamps should keep their importance."""
+        comp = MemoryCompressor(decay_rate=0.1)
+        docs = [{"importance": 0.7, "timestamp": "not-a-date"}]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] == 0.7
+
+    def test_decay_missing_timestamp_skipped(self):
+        """Documents without a timestamp should keep their importance."""
+        comp = MemoryCompressor(decay_rate=0.1)
+        docs = [{"importance": 0.6}]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] == 0.6
+
+    def test_decay_custom_floor(self):
+        """Custom importance_floor should be respected."""
+        comp = MemoryCompressor(decay_rate=0.01, importance_floor=0.1)
+        docs = [
+            {"importance": 0.9, "timestamp": "2025-01-01T00:00:00+00:00"},
+        ]
+        decayed = comp.apply_decay(docs)
+        assert decayed[0]["importance"] >= 0.1
