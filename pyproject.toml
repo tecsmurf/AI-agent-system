@@ -1,0 +1,192 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-system"
+version = "2.0.0"
+description = "JARVIS — A voice-accessible AI agent runtime with autonomous execution, semantic memory, multi-agent coordination, desktop automation, and Telegram integration."
+readme = "readme.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "tecsmurf"},
+]
+keywords = [
+    "ai-agent",
+    "jarvis",
+    "voice-assistant",
+    "desktop-automation",
+    "multi-agent",
+    "llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+
+# ── Core dependencies (minimal for agent runtime) ───────────────
+dependencies = [
+    "requests>=2.31.0",
+    "ollama>=0.4.0",
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+    "python-dateutil>=2.8.0",
+]
+
+[project.optional-dependencies]
+# Voice agent (STT + TTS + audio)
+voice = [
+    "openai-whisper>=20231117",
+    "pyttsx3>=2.90",
+    "sounddevice>=0.4.6",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+]
+
+# Desktop UI (CustomTkinter)
+ui = [
+    "customtkinter>=5.2.0",
+]
+
+# Desktop automation (mouse, keyboard, windows, system)
+desktop = [
+    "pyautogui>=0.9.54",
+    "pygetwindow>=0.0.9",
+    "psutil>=5.9.0",
+    "pyperclip>=1.8.0",
+    "Pillow>=10.0.0",
+]
+
+# Browser automation
+browser = [
+    "playwright>=1.40.0",
+]
+
+# Telegram bot
+telegram = [
+    "python-telegram-bot>=21.0",
+    "pydub>=0.25.0",
+]
+
+# Cloud integrations (Google Drive sync, etc.)
+cloud = [
+    "google-api-python-client>=2.0.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+]
+
+# Development tools
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+# Security scanning
+security = [
+    "bandit>=1.7.0",
+]
+
+# Everything (voice + ui + desktop + browser + telegram)
+all = [
+    "ai-agent-system[voice,ui,desktop,browser,telegram]",
+]
+
+# Full development setup
+full = [
+    "ai-agent-system[all,dev,security,cloud]",
+]
+
+[project.urls]
+Homepage = "https://github.com/tecsmurf/AI-agent-system"
+Repository = "https://github.com/tecsmurf/AI-agent-system"
+Issues = "https://github.com/tecsmurf/AI-agent-system/issues"
+
+[project.scripts]
+jarvis = "app.main:main"
+
+# ── Tool configuration ──────────────────────────────────────────
+
+[tool.setuptools.packages.find]
+include = ["app*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "platform: marks tests requiring specific platform",
+    "gui: marks tests requiring GUI/display",
+    "integration: marks integration tests",
+    "security: marks security tests",
+    "voice: marks voice-related tests",
+    "desktop: marks desktop automation tests",
+    "e2e: marks end-to-end tests",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "S",    # flake8-bandit (security)
+]
+ignore = [
+    "E501",   # line too long (handled by line-length)
+    "S101",   # assert used (needed for tests)
+    "S603",   # subprocess call (needed for desktop automation)
+    "S607",   # starting process with partial path (needed for app launcher)
+    "B008",   # function call in default arg
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S106"]  # Allow assert and hardcoded passwords in tests
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false  # Gradual adoption
+ignore_missing_imports = true  # Many optional deps
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "app/ui/*",          # GUI code — hard to test in CI
+    "app/voice/listener.py",  # Requires microphone
+    "app/voice/speaker.py",   # Requires speakers
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 0  # Will be raised to 80 after test expansion
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+    "pass",
+]

@@ -223,3 +223,17 @@ class VoiceSpeaker:
     def list_voices(self) -> list[dict]:
         """Return available voice options."""
         return self._available_voices
+
+    def cancel(self):
+        """
+        Cancel current speech — alias for interrupt().
+
+        Provided for compatibility with InterruptionHandler which
+        calls cancel() on the speaker.
+        """
+        self.interrupt()
+
+    @property
+    def is_idle(self) -> bool:
+        """Whether the speaker is idle (not speaking and empty queue)."""
+        return not self._is_speaking and self._queue.empty()

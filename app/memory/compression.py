@@ -118,7 +118,7 @@ class MemoryCompressor:
                 age_days = max(0.0, (now - ts).total_seconds() / 86400)
                 raw_decayed = self._decay_fn(importance, self.decay_rate, age_days)
                 decayed = max(self.importance_floor, raw_decayed)
-                doc["importance"] = round(decayed, 6)
+                doc["importance"] = round(decayed, 12)
             except (ValueError, TypeError):
                 pass
 
